@@ -761,7 +761,7 @@ btnQuiz.onclick = () => {
 };
 
 renderLegend();
-7renderSurah();
+renderSurah();
 const installHelpBtn = document.getElementById("installHelpBtn");
 const installModal = document.getElementById("installModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
