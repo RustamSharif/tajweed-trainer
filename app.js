@@ -668,6 +668,7 @@ function renderSurah() {
         span.textContent = part.t;
         span.className = "tj" + (part.r.startsWith("waqf") ? " waqf-mark" : "");
         span.style.color = getRuleColor(part.r);
+        span.title = RULES[part.r].name;
 
         if (activeFilter && activeFilter !== part.r) {
           span.classList.add("dimmed");
