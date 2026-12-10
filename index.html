@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр Таджвида и Вакфа</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Тренажёр Таджвида и Вакфа</h1>
+      <div class="controls">
+        <select id="surahSelect" aria-label="Выбор суры"></select>
+        <button id="modeLearn" class="active">Режим обучения</button>
+        <button id="modeQuiz">Режим проверки (Тест)</button>
+      </div>
+    </header>
+
+    <div class="legend" id="legend"></div>
+    <div class="ayah-box" id="ayahBox"></div>
+
+    <div class="info-panel" id="infoPanel">
+      <p class="rule-desc">Нажмите на любой подсвеченный фрагмент аята или знак остановки (Вакф), чтобы увидеть правило.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
