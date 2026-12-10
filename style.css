@@ -1,25 +1,24 @@
 :root {
-  --bg: #faf8f5;
-  --card: #ffffff;
+  --bg: #3b4d3b;
+  --card: #fdfbf7;
   --text: #1c1917;
   --muted: #57534e;
-  --border: #e7e5e4;
-  --primary: #0f766e;
+  --border: #d6d3d1;
+  --primary: #14532d;
   --ayah-bg: #fffdf9;
   --dim-color: #d6d3d1;
 }
 
 body.dark {
-  --bg: #1e242b;
-  --card: #283039;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --border: #38424d;
-  --primary: #5eead4;
-  --ayah-bg: #252c34;
-  --dim-color: #4b5563;
+  --bg: #29323c;
+  --card: #343f4b;
+  --text: #f1f5f9;
+  --muted: #cbd5e1;
+  --border: #475569;
+  --primary: #6ee7b7;
+  --ayah-bg: #303a46;
+  --dim-color: #64748b;
 }
-
 
 * {
   box-sizing: border-box;
@@ -27,12 +26,15 @@ body.dark {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: 
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0px, rgba(0, 0, 0, 0.06) 1px, transparent 1px, transparent 4px);
   color: var(--text);
   margin: 0;
   padding: 16px;
   line-height: 1.5;
-  transition: background 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .container {
@@ -324,4 +326,29 @@ body.dark .ayah-row.active-ayah {
 
 .install-list li {
   margin-bottom: 8px;
+}
+.tj {
+  position: relative;
+}
+
+.tj-tooltip {
+  position: fixed;
+  background: #fffdf9;
+  color: #1c1917;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  z-index: 1000;
+  white-space: nowrap;
+  transform: translate(-50%, -125%);
+  transition: opacity 0.12s;
+}
+
+.tj-tooltip.hidden {
+  display: none;
 }
