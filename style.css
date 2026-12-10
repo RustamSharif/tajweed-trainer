@@ -362,3 +362,8 @@ body.dark .ayah-row.active-ayah {
 body.dark .app-footer {
   color: var(--muted);
 }
+.icon-btn {
+  padding: 8px 11px;
+  font-size: 1rem;
+  line-height: 1;
+}
