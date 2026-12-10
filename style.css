@@ -10,15 +10,16 @@
 }
 
 body.dark {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #f1f5f9;
+  --bg: #1e242b;
+  --card: #283039;
+  --text: #e2e8f0;
   --muted: #94a3b8;
-  --border: #334155;
-  --primary: #2dd4bf;
-  --ayah-bg: #1e293b;
-  --dim-color: #475569;
+  --border: #38424d;
+  --primary: #5eead4;
+  --ayah-bg: #252c34;
+  --dim-color: #4b5563;
 }
+
 
 * {
   box-sizing: border-box;
@@ -188,10 +189,15 @@ body.dark button.active {
 
 .info-panel {
   background: var(--card);
-  padding: 20px;
+  padding: 14px 18px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  min-height: 145px;
+  margin-bottom: 16px;
+  min-height: 95px;
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .rule-title {
