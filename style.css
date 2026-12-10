@@ -243,3 +243,12 @@ body.dark button.active {
   font-weight: bold;
   color: var(--primary);
 }
+.ayah-row.active-ayah {
+  background: rgba(15, 118, 110, 0.08);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+body.dark .ayah-row.active-ayah {
+  background: rgba(45, 212, 191, 0.12);
+}
