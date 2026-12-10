@@ -668,7 +668,9 @@ function renderSurah() {
         span.textContent = part.t;
         span.className = "tj" + (part.r.startsWith("waqf") ? " waqf-mark" : "");
         span.style.color = getRuleColor(part.r);
-        span.title = RULES[part.r].name;
+        span.onmouseenter = (e) => showTooltip(e, RULES[part.r].name, getRuleColor(part.r));
+        span.onmousemove = (e) => moveTooltip(e);
+        span.onmouseleave = () => hideTooltip();
 
         if (activeFilter && activeFilter !== part.r) {
           span.classList.add("dimmed");
@@ -780,3 +782,23 @@ installModal.onclick = (e) => {
     installModal.classList.add("hidden");
   }
 };
+const tooltipEl = document.createElement("div");
+tooltipEl.className = "tj-tooltip hidden";
+document.body.appendChild(tooltipEl);
+
+function showTooltip(e, text, color) {
+  if (mode === "quiz") return;
+  tooltipEl.textContent = text;
+  tooltipEl.style.borderColor = color;
+  tooltipEl.classList.remove("hidden");
+  moveTooltip(e);
+}
+
+function moveTooltip(e) {
+  tooltipEl.style.left = e.clientX + "px";
+  tooltipEl.style.top = e.clientY + "px";
+}
+
+function hideTooltip() {
+  tooltipEl.classList.add("hidden");
+}
