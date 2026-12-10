@@ -1,10 +1,23 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #faf8f5;
   --card: #ffffff;
-  --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e7e5e4;
   --primary: #0f766e;
+  --ayah-bg: #fffdf9;
+  --dim-color: #d6d3d1;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #2dd4bf;
+  --ayah-bg: #1e293b;
+  --dim-color: #475569;
 }
 
 * {
@@ -18,10 +31,11 @@ body {
   margin: 0;
   padding: 16px;
   line-height: 1.5;
+  transition: background 0.2s, color 0.2s;
 }
 
 .container {
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
 }
 
@@ -51,7 +65,7 @@ h1 {
 }
 
 button, select {
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--card);
@@ -65,6 +79,10 @@ button.active {
   background: var(--primary);
   color: #fff;
   border-color: var(--primary);
+}
+
+body.dark button.active {
+  color: #0f172a;
 }
 
 .legend {
@@ -81,19 +99,30 @@ button.active {
 .tag {
   padding: 4px 10px;
   border-radius: 6px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
   user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
 }
 
 .tag.selected {
-  border-color: #000;
-  font-weight: bold;
+  outline: 2px solid var(--primary);
+  font-weight: 700;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
 }
 
 .ayah-box {
-  background: var(--card);
+  background: var(--ayah-bg);
   padding: 24px;
   border-radius: 12px;
   border: 1px solid var(--border);
@@ -101,31 +130,60 @@ button.active {
   direction: rtl;
   text-align: right;
   font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
-  font-size: 2.1rem;
-  line-height: 2.4;
+  font-size: 2.3rem;
+  line-height: 2.5;
 }
 
-.seg {
-  padding: 2px 5px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: transform 0.1s;
-  display: inline-block;
+.ayah-row {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
 }
 
-.seg:hover {
-  outline: 2px solid var(--primary);
+.ayah-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
-.waqf {
-  font-size: 1.3rem;
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #f59e0b;
-  padding: 0 6px;
-  margin: 0 4px;
-  border-radius: 6px;
+.play-btn {
+  font-size: 1rem;
+  padding: 4px 9px;
+  margin-left: 8px;
+  border-radius: 50%;
   vertical-align: middle;
+  font-family: sans-serif;
+}
+
+.play-btn.playing {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Посимвольная раскраска таджвида */
+.tj {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.tj:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.tj.dimmed {
+  color: var(--dim-color) !important;
+  opacity: 0.45;
+}
+
+.waqf-mark {
+  font-size: 1.5rem;
+  padding: 0 4px;
+  margin: 0 2px;
+  cursor: pointer;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.15);
 }
 
 .info-panel {
@@ -133,14 +191,13 @@ button.active {
   padding: 20px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  min-height: 140px;
+  min-height: 145px;
 }
 
 .rule-title {
   font-size: 1.15rem;
   font-weight: 700;
   margin: 0 0 8px 0;
-  color: var(--primary);
 }
 
 .rule-desc {
@@ -151,11 +208,12 @@ button.active {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
 .quiz-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 8px;
   margin-top: 12px;
 }
@@ -163,19 +221,18 @@ button.active {
 .quiz-btn {
   text-align: left;
   padding: 10px;
-  background: #f1f5f9;
 }
 
 .quiz-btn.correct {
-  background: #dcfce7;
+  background: #16a34a;
   border-color: #16a34a;
-  color: #166534;
+  color: #fff;
 }
 
 .quiz-btn.wrong {
-  background: #fee2e2;
+  background: #dc2626;
   border-color: #dc2626;
-  color: #991b1b;
+  color: #fff;
 }
 
 .quiz-feedback {
