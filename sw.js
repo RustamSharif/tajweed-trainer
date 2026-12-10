@@ -1,9 +1,11 @@
-const CACHE_NAME = 'tajweed-trainer-v4';
+const CACHE_NAME = 'tajweed-trainer-v7';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
-  './app.js'
+  './app.js',
+  './manifest.json',
+  './icon.svg'
 ];
 
 self.addEventListener('install', (event) => {
