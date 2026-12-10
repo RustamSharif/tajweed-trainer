@@ -350,8 +350,10 @@ let score = 0;
 let total = 0;
 let currentAudio = null;
 let playingBtn = null;
+let isPlayingAll = false;
 
 const surahSelect = document.getElementById("surahSelect");
+const playAllBtn = document.getElementById("playAllBtn");
 const legend = document.getElementById("legend");
 const ayahBox = document.getElementById("ayahBox");
 const infoPanel = document.getElementById("infoPanel");
@@ -390,36 +392,75 @@ function renderLegend() {
   });
 }
 
-function playAyahAudio(surahNum, ayahNum, btn) {
+function stopAudio() {
   if (currentAudio) {
     currentAudio.pause();
-    if (playingBtn) playingBtn.classList.remove("playing");
-    if (playingBtn === btn) {
-      currentAudio = null;
-      playingBtn = null;
-      return;
-    }
-  }
-  const url = `${AUDIO_BASE}${surahNum}${ayahNum}.mp3`;
-  currentAudio = new Audio(url);
-  playingBtn = btn;
-  btn.classList.add("playing");
-  currentAudio.play().catch(() => {
-    btn.classList.remove("playing");
-    infoPanel.innerHTML = `<p class="rule-desc">Не удалось загрузить аудио аята. Проверьте интернет (прослушанные аяты сохраняются в кэш для работы офлайн).</p>`;
-  });
-  currentAudio.onended = () => {
-    btn.classList.remove("playing");
     currentAudio = null;
+  }
+  if (playingBtn) {
+    playingBtn.classList.remove("playing");
     playingBtn = null;
+  }
+  document.querySelectorAll(".ayah-row").forEach(r => r.classList.remove("active-ayah"));
+  isPlayingAll = false;
+  playAllBtn.textContent = "▶️ Вся сура";
+  playAllBtn.classList.remove("active");
+}
+
+function playAyahByIndex(index) {
+  const surah = SURAHS[currentSurah];
+  if (index >= surah.ayahs.length) {
+    stopAudio();
+    return;
+  }
+
+  const rows = document.querySelectorAll(".ayah-row");
+  rows.forEach(r => r.classList.remove("active-ayah"));
+  if (playingBtn) playingBtn.classList.remove("playing");
+
+  const currentRow = rows[index];
+  const btn = currentRow.querySelector(".play-btn");
+  const ayah = surah.ayahs[index];
+
+  currentRow.classList.add("active-ayah");
+  currentRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  btn.classList.add("playing");
+  playingBtn = btn;
+
+  const url = `${AUDIO_BASE}${surah.surahNum}${ayah.num}.mp3`;
+  currentAudio = new Audio(url);
+
+  currentAudio.play().catch(() => {
+    stopAudio();
+    infoPanel.innerHTML = `<p class="rule-desc">Не удалось загрузить аудио. Проверьте интернет (прослушанные аяты сохраняются для работы офлайн).</p>`;
+  });
+
+  currentAudio.onended = () => {
+    if (isPlayingAll) {
+      playAyahByIndex(index + 1);
+    } else {
+      stopAudio();
+    }
   };
 }
+
+playAllBtn.onclick = () => {
+  if (isPlayingAll) {
+    stopAudio();
+  } else {
+    stopAudio();
+    isPlayingAll = true;
+    playAllBtn.textContent = "⏹ Стоп";
+    playAllBtn.classList.add("active");
+    playAyahByIndex(0);
+  }
+};
 
 function renderSurah() {
   ayahBox.innerHTML = "";
   const surah = SURAHS[currentSurah];
 
-  surah.ayahs.forEach((ayah) => {
+  surah.ayahs.forEach((ayah, idx) => {
     const row = document.createElement("div");
     row.className = "ayah-row";
 
@@ -427,7 +468,13 @@ function renderSurah() {
     playBtn.className = "play-btn";
     playBtn.textContent = "🔊";
     playBtn.title = "Слушать аят (Махмуд Халиль аль-Хусари)";
-    playBtn.onclick = () => playAyahAudio(surah.surahNum, ayah.num, playBtn);
+    playBtn.onclick = () => {
+      const wasSame = playingBtn === playBtn && !isPlayingAll;
+      stopAudio();
+      if (!wasSame) {
+        playAyahByIndex(idx);
+      }
+    };
     row.appendChild(playBtn);
 
     ayah.parts.forEach((part) => {
@@ -511,6 +558,7 @@ themeToggle.onclick = () => {
 };
 
 surahSelect.onchange = (e) => {
+  stopAudio();
   currentSurah = Number(e.target.value);
   renderSurah();
 };
@@ -530,4 +578,4 @@ btnQuiz.onclick = () => {
 };
 
 renderLegend();
-renderSurah();
+7renderSurah();
