@@ -376,6 +376,21 @@ body.dark .app-footer {
   white-space: nowrap;
 }
 
+/* Жёсткая фиксация ширины на смартфонах */
+header, .controls {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#surahSelect {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
 @media (max-width: 600px) {
   body {
     padding: 10px;
@@ -387,12 +402,12 @@ body.dark .app-footer {
 
   .controls {
     width: 100%;
-    gap: 6px;
+    gap: 5px;
   }
 
   .controls button {
-    padding: 7px 10px;
-    font-size: 0.84rem;
+    padding: 7px 8px;
+    font-size: 0.8rem;
   }
 
   .info-panel {
