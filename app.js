@@ -1150,6 +1150,11 @@ installModal.onclick = (e) => {
     installModal.classList.add("hidden");
   }
 };
+
+installHelpBtn.onmouseenter = (e) => showTooltip(e, "Установить как приложение", "var(--primary)");
+installHelpBtn.onmousemove = (e) => moveTooltip(e);
+installHelpBtn.onmouseleave = () => hideTooltip();
+
 const tooltipEl = document.createElement("div");
 tooltipEl.className = "tj-tooltip hidden";
 document.body.appendChild(tooltipEl);
