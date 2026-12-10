@@ -1,111 +1,355 @@
 const RULES = {
-  qalqalah: { name: "Калькаля (Эхо)", color: "#fee2e2", text: "#991b1b", desc: "Вибрация и лёгкий толчок при произнесении букв (ق ط ب ج د) с сукуном. Бывает малая (в середине слова) и большая (при остановке в конце)." },
-  ghunnah: { name: "Гунна (Назализация)", color: "#fef3c7", text: "#92400e", desc: "Тянущийся носовой звук длительностью в 2 огласовки на удвоенных буквах Нун (نّ) и Мим (مّ)." },
-  idgham: { name: "Идгам (Слияние)", color: "#dcfce7", text: "#166534", desc: "Слияние Нун сакина или танвина со следующей буквой (ي ر م ل و ن). С буквами (ي ن م و) читается с гунной, с (ل ر) — без гунны." },
-  ikhfa: { name: "Ихфа (Сокрытие)", color: "#dbeafe", text: "#1e40af", desc: "Неполное, скрытое произношение Нун сакина или танвина с гунной перед 15 буквами (ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك)." },
-  izhar: { name: "Изхар (Ясное чтение)", color: "#f3e8ff", text: "#6b21a8", desc: "Чёткое и раздельное чтение Нун сакина или танвина без гунны перед горловыми буквами (ء ه ع ح غ خ)." },
-  madd: { name: "Мадд (Удлинение)", color: "#fce7f3", text: "#9d174d", desc: "Тянущийся гласный звук (2, 4 или 6 огласовок) при наличии букв мадда (ا و ي) и соответствующих огласовок." },
-  tafkhim: { name: "Тафхим / Буква Ра", color: "#ffedd5", text: "#9a3412", desc: "Твёрдое (густое) произношение твёрдых букв (خ ص ض غ ط ق ظ), слова «Аллах» после фатхи/даммы или буквы Ра с фатхой/даммой." },
-  waqf_la: { name: "Вакф «لا» (Запрет остановки)", color: "#fecaca", text: "#7f1d1d", desc: "Останавливаться здесь нельзя, так как это исказит или оборвёт смысл аята. Читайте слитно дальше." },
-  waqf_ok: { name: "Вакф (Разрешённая / Желательная пауза)", color: "#fef08a", text: "#854d0e", desc: "Знак остановки (قلى — лучше остановиться, ج — можно остановиться, صلى — лучше продолжить, либо конец аята). При остановке последняя огласовка заменяется на сукун." }
+  madd: {
+    name: "Мадд (Удлинение)",
+    color: "#dc2626",
+    darkColor: "#f87171",
+    desc: "Красным цветом выделены буквы мадда (ا و ي), которые тянутся на 2, 4 или 6 огласовок."
+  },
+  ghunnah: {
+    name: "Гунна / Идгам с гунной",
+    color: "#16a34a",
+    darkColor: "#4ade80",
+    desc: "Зелёным цветом выделены назализация (نّ / مّ) и слияние с носовым звуком длительностью в 2 огласовки."
+  },
+  ikhfa: {
+    name: "Ихфа / Икляб (Сокрытие)",
+    color: "#059669",
+    darkColor: "#34d399",
+    desc: "Изумрудно-зелёным выделено скрытое произношение Нун сакина или танвина с гунной."
+  },
+  qalqalah: {
+    name: "Калькаля (Эхо)",
+    color: "#2563eb",
+    darkColor: "#60a5fa",
+    desc: "Синим цветом выделены буквы (ق ط ب ج د) с сукуном, которые читаются с лёгким отзвуком."
+  },
+  tafkhim: {
+    name: "Тафхим (Твёрдое чтение)",
+    color: "#1e3a8a",
+    darkColor: "#93c5fd",
+    desc: "Тёмно-синим выделены твёрдые буквы (خ ص ض غ ط ق ظ), твёрдая буква Ра и слово «Аллах» после фатхи/даммы."
+  },
+  silent: {
+    name: "Идгам без гунны / Нечитаемая буква",
+    color: "#9ca3af",
+    darkColor: "#64748b",
+    desc: "Серым цветом выделены буквы, которые не произносятся (хамзатуль-васль, лям шамсия или полное слияние без назализации)."
+  },
+  izhar: {
+    name: "Изхар (Ясное чтение)",
+    color: "#7c3aed",
+    darkColor: "#c084fc",
+    desc: "Чёткое и раздельное произношение Нун сакина или танвина без гунны перед горловыми буквами (ء ه ع ح غ خ)."
+  },
+  waqf_ok: {
+    name: "Вакф (Разрешённая / Желательная пауза)",
+    color: "#d97706",
+    darkColor: "#fbbf24",
+    desc: "Знаки остановки: «قلى» (аль-вакфу авля — лучше остановиться), «ج» (джаиз — можно остановиться), «صلى» (аль-васлю авля — лучше продолжить)."
+  },
+  waqf_la: {
+    name: "Вакф «لا» (ля такыф — запрет остановки)",
+    color: "#b91c1c",
+    darkColor: "#fca5a5",
+    desc: "Знак «لا» (ля такыф — не останавливайся): остановка здесь исказит смысл аята, нужно читать слитно дальше."
+  }
 };
+
+const AUDIO_DOMAIN = "https://everyayah.com";
+const AUDIO_BASE = AUDIO_DOMAIN + "/data/Husary_128kbps/";
+
 
 const SURAHS = [
   {
     title: "1. Аль-Фатиха (Открывающая)",
-    segments: [
-      { t: "بِسْمِ ", r: null },
-      { t: "اللَّهِ", r: "madd", note: "Мадд табии (2 огласовки), буква Лям читается мягко из-за кясры перед ней." },
-      { t: " الرَّحْمَـٰنِ ", r: "tafkhim", note: "Буква Ра с фатхой читается твёрдо, Лям шамсия не произносится." },
-      { t: "الرَّحِيمِ ﴿١﴾", r: "waqf_ok", note: "Конец аята: остановка (Мадд арид лиссукун — тянем 2, 4 или 6 огласовок и ставим сукун)." },
-      { t: " الْحَمْدُ لِلَّهِ ", r: null },
-      { t: "رَبِّ", r: "tafkhim", note: "Буква Ра с фатхой читается твёрдо." },
-      { t: " الْعَالَمِينَ ﴿٢﴾", r: "waqf_ok", note: "Конец аята: остановка с удлинением (Мадд арид)." },
-      { t: " الرَّحْمَـٰنِ الرَّحِيمِ ﴿٣﴾", r: "madd", note: "Тянем звук «и» перед остановкой в конце аята." },
-      { t: " مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾", r: "waqf_ok", note: "Конец аята: остановка с сукуном на букве Нун." },
-      { t: " إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾", r: "madd", note: "Мадд арид при остановке в конце аята." },
-      { t: " اهْدِنَا ", r: null },
-      { t: "الصِّرَاطَ", r: "tafkhim", note: "Твёрдые буквы Сад, Ра и Та." },
-      { t: " الْمُسْتَقِيمَ ﴿٦﴾", r: "waqf_ok", note: "Остановка в конце аята." },
-      { t: " صِرَاطَ الَّذِينَ ", r: null },
-      { t: "أَنْعَمْتَ", r: "izhar", note: "Изхар халькы: Нун с сукуном перед горловой буквой Айн (ع) читается чётко." },
-      { t: " عَلَيْهِمْ ", r: null },
-      { t: "غَيْرِ", r: "tafkhim", note: "Буква Гайн (غ) читается твёрдо, а Ра с кясрой — мягко." },
-      { t: " الْمَغْضُوبِ عَلَيْهِمْ ", r: null },
-      { t: "وَلَا الضَّالِّينَ ﴿٧﴾", r: "madd", note: "Мадд лязим (обязательное удлинение на 6 огласовок перед удвоенной Лям)." }
+    surahNum: "001",
+    ayahs: [
+      {
+        num: "001",
+        parts: [
+          { t: "بِسْمِ " },
+          { t: "ٱ", r: "silent", note: "Хамзатуль-васль (не читается при слитном чтении)." },
+          { t: "للَّهِ " },
+          { t: "ٱل", r: "silent", note: "Хамзатуль-васль и Лям шамсия (не произносятся)." },
+          { t: "رَّ", r: "tafkhim", note: "Буква Ра с фатхой читается твёрдо." },
+          { t: "حْمَ" },
+          { t: "ـٰ", r: "madd", note: "Мадд табии (тянем 2 огласовки)." },
+          { t: "نِ " },
+          { t: "ٱل", r: "silent", note: "Лям шамсия не произносится." },
+          { t: "رَّ", r: "tafkhim", note: "Буква Ра с фатхой читается твёрдо." },
+          { t: "حِ" },
+          { t: "ي", r: "madd", note: "Мадд арид лиссукун при остановке (тянем 2, 4 или 6 огласовок)." },
+          { t: "مِ ﴿١﴾", r: "waqf_ok", note: "Конец аята (раъсуль-ая): желательная остановка, огласовка заменяется на сукун." }
+        ]
+      },
+      {
+        num: "002",
+        parts: [
+          { t: "ٱ", r: "silent", note: "В начале чтения читается как «А»." },
+          { t: "لْحَمْدُ لِلَّهِ " },
+          { t: "رَ", r: "tafkhim", note: "Буква Ра с фатхой читается твёрдо." },
+          { t: "بِّ " },
+          { t: "ٱ", r: "silent", note: "Хамзатуль-васль не произносится." },
+          { t: "لْعَ" },
+          { t: "ـٰ", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "لَمِ" },
+          { t: "ي", r: "madd", note: "Мадд арид лиссукун при остановке." },
+          { t: "نَ ﴿٢﴾", r: "waqf_ok", note: "Конец аята (раъсуль-ая): остановка с сукуном на букве Нун." }
+        ]
+      },
+      {
+        num: "003",
+        parts: [
+          { t: "ٱل", r: "silent", note: "Лям шамсия не произносится." },
+          { t: "رَّ", r: "tafkhim", note: "Буква Ра с фатхой читается твёрдо." },
+          { t: "حْمَ" },
+          { t: "ـٰ", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "نِ " },
+          { t: "ٱل", r: "silent", note: "Лям шамсия не произносится." },
+          { t: "رَّ", r: "tafkhim", note: "Буква Ра с фатхой читается твёрдо." },
+          { t: "حِ" },
+          { t: "ي", r: "madd", note: "Мадд арид лиссукун при остановке." },
+          { t: "مِ ﴿٣﴾", r: "waqf_ok", note: "Конец аята (раъсуль-ая): остановка." }
+        ]
+      },
+      {
+        num: "004",
+        parts: [
+          { t: "مَ" },
+          { t: "ـٰ", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "لِكِ يَوْمِ " },
+          { t: "ٱل", r: "silent", note: "Лям шамсия не произносится." },
+          { t: "دِّ" },
+          { t: "ي", r: "madd", note: "Мадд арид при остановке." },
+          { t: "نِ ﴿٤﴾", r: "waqf_ok", note: "Конец аята (раъсуль-ая): остановка." }
+        ]
+      },
+      {
+        num: "005",
+        parts: [
+          { t: "إِيَّ" },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "كَ نَعْبُدُ وَإِيَّ" },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "كَ نَسْتَعِ" },
+          { t: "ي", r: "madd", note: "Мадд арид при остановке." },
+          { t: "نُ ﴿٥﴾", r: "waqf_ok", note: "Конец аята (раъсуль-ая): остановка." }
+        ]
+      },
+      {
+        num: "006",
+        parts: [
+          { t: "ٱ", r: "silent", note: "В начале аята читается с кясрой «И»." },
+          { t: "هْدِنَ" },
+          { t: "ا", r: "madd", note: "При слитном чтении Алиф выпадает перед следующей хамзой." },
+          { t: " ٱل", r: "silent", note: "Хамзатуль-васль и Лям шамсия не читаются." },
+          { t: "صِّ", r: "tafkhim", note: "Твёрдая буква Сад (ص)." },
+          { t: "رَ", r: "tafkhim", note: "Твёрдая буква Ра с фатхой." },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "طَ", r: "tafkhim", note: "Твёрдая буква Та (ط)." },
+          { t: " ٱ", r: "silent", note: "Хамзатуль-васль не читается." },
+          { t: "لْمُسْتَ" },
+          { t: "قِ", r: "tafkhim", note: "Твёрдая буква Каф (ق)." },
+          { t: "ي", r: "madd", note: "Мадд арид при остановке." },
+          { t: "مَ ﴿٦﴾", r: "waqf_ok", note: "Конец аята (раъсуль-ая): остановка." }
+        ]
+      },
+      {
+        num: "007",
+        parts: [
+          { t: "صِ", r: "tafkhim", note: "Твёрдая буква Сад." },
+          { t: "رَ", r: "tafkhim", note: "Твёрдая буква Ра с фатхой." },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "طَ", r: "tafkhim", note: "Твёрдая буква Та." },
+          { t: " ٱ", r: "silent", note: "Хамзатуль-васль не читается." },
+          { t: "لَّذِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "نَ أَ" },
+          { t: "نْ", r: "izhar", note: "Изхар: Нун с сукуном перед горловой буквой Айн (ع) читается чётко без гунны." },
+          { t: "عَمْتَ عَلَيْهِمْ " },
+          { t: "غَ", r: "tafkhim", note: "Твёрдая буква Гайн (غ)." },
+          { t: "يْرِ " },
+          { t: "ٱ", r: "silent", note: "Хамзатуль-васль не читается." },
+          { t: "لْمَ" },
+          { t: "غْ", r: "tafkhim", note: "Твёрдая буква Гайн." },
+          { t: "ضُ", r: "tafkhim", note: "Твёрдая буква Дад (ض)." },
+          { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "بِ عَلَيْهِمْ وَلَ" },
+          { t: "ا", r: "madd", note: "Алиф не тянется при слиянии со следующей буквой." },
+          { t: " ٱل", r: "silent", note: "Лям шамсия не произносится." },
+          { t: "ضَّ", r: "tafkhim", note: "Твёрдая буква Дад." },
+          { t: "آ", r: "madd", note: "Мадд лязим (обязательное удлинение на 6 огласовок перед удвоенной Лям)." },
+          { t: "لِّ" },
+          { t: "ي", r: "madd", note: "Мадд арид при остановке." },
+          { t: "نَ ﴿٧﴾", r: "waqf_ok", note: "Конец суры Аль-Фатиха." }
+        ]
+      }
     ]
   },
   {
-    title: "107. Аль-Маун (Знаки запрета и паузы)",
-    segments: [
-      { t: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ﴿١﴾", r: "waqf_ok", note: "Остановка в конце аята." },
-      { t: " فَذَٰلِكَ الَّذِي ", r: null },
-      { t: "يَدُعُّ", r: "tafkhim", note: "Удвоенная буква Айн (عّ) читается напряжённо." },
-      { t: " الْيَتِيمَ ﴿٢﴾", r: "waqf_ok", note: "Остановка в конце аята." },
-      { t: " وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ ﴿٣﴾", r: "waqf_ok", note: "Остановка в конце аята." },
-      { t: " فَوَيْلٌ لِّلْمُصَلِّينَ ﴿٤﴾", r: "idgham", note: "Идгам без гунны: танвин (ٌ) переходит в удвоенную Лям (لّ)." },
-      { t: " الَّذِينَ هُمْ ", r: null },
-      { t: "عَن صَلَاتِهِمْ", r: "ikhfa", note: "Ихфа: Нун с сукуном скрывается перед буквой Сад (ص) с твёрдой гунной." },
-      { t: " سَاهُونَ ﴿٥﴾", r: "waqf_ok", note: "Смысл продолжается в следующем аяте, но в конце аята остановка разрешена." },
-      { t: " الَّذِينَ هُمْ يُرَاءُونَ ﴿٦﴾", r: "madd", note: "Мадд муттасиль: после буквы мадда стоит хамза в одном слове (тянем 4-5 огласовок)." },
-      { t: " وَيَمْنَعُونَ الْمَاعُونَ ﴿٧﴾", r: "waqf_ok", note: "Завершение суры с сукуном." }
+    title: "112. Аль-Ихляс (Очищение веры)",
+    surahNum: "112",
+    ayahs: [
+      {
+        num: "001",
+        parts: [
+          { t: "قُ", r: "tafkhim", note: "Твёрдая буква Каф." },
+          { t: "لْ هُوَ " },
+          { t: "ٱ", r: "silent", note: "Хамзатуль-васль не читается." },
+          { t: "للَّ", r: "tafkhim", note: "Лям в слове «Аллах» после фатхи читается твёрдо." },
+          { t: "هُ أَحَ" },
+          { t: "دٌ ﴿١﴾", r: "qalqalah", note: "Большая калькаля: при остановке танвин заменяется на сукун, и буква Даль (د) звучит с отзвуком." }
+        ]
+      },
+      {
+        num: "002",
+        parts: [
+          { t: "ٱ", r: "silent", note: "В начале аята читается «А»." },
+          { t: "للَّ", r: "tafkhim", note: "Твёрдая Лям в слове «Аллах»." },
+          { t: "هُ " },
+          { t: "ٱل", r: "silent", note: "Лям шамсия не читается." },
+          { t: "صَّ", r: "tafkhim", note: "Твёрдая буква Сад." },
+          { t: "مَ" },
+          { t: "دُ ﴿٢﴾", r: "qalqalah", note: "Большая калькаля на букве Даль (د) при остановке в конце аята." }
+        ]
+      },
+      {
+        num: "003",
+        parts: [
+          { t: "لَمْ يَلِ" },
+          { t: "دْ", r: "qalqalah", note: "Малая калькаля: буква Даль с сукуном в середине аята." },
+          { t: " وَلَمْ يُ" },
+          { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "لَ" },
+          { t: "دْ ﴿٣﴾", r: "qalqalah", note: "Большая калькаля при остановке в конце аята." }
+        ]
+      },
+      {
+        num: "004",
+        parts: [
+          { t: "وَلَمْ يَكُ" },
+          { t: "ن", r: "silent", note: "Идгам без гунны: Нун с сукуном полностью сливается с Лям." },
+          { t: " لَّهُۥ كُفُ" },
+          { t: "وًا", r: "izhar", note: "Изхар: танвин перед хамзой в следующем слове читается чётко без гунны." },
+          { t: " أَحَ" },
+          { t: "دٌ ﴿٤﴾", r: "qalqalah", note: "Большая калькаля на букве Даль при остановке." }
+        ]
+      }
+    ]
+  },
+    {
+    title: "Знаки Вакф и запрет паузы (Аль-Бакара, 255)",
+    surahNum: "002",
+    ayahs: [
+      {
+        num: "255",
+        parts: [
+          { t: "ٱللَّ", r: "tafkhim", note: "Твёрдое чтение слова «Аллах»." },
+          { t: "هُ لَ" },
+          { t: "آ", r: "madd", note: "Мадд мунфасиль (4-5 огласовок)." },
+          { t: " إِلَ" },
+          { t: "ـٰ", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "هَ إِلَّ" },
+          { t: "ا", r: "madd", note: "Мадд табии." },
+          { t: " هُوَ " },
+          { t: "ٱ", r: "silent", note: "Хамзатуль-васль не читается." },
+          { t: "لْحَيُّ " },
+          { t: "ٱ", r: "silent", note: "Хамзатуль-васль не читается." },
+          { t: "لْ" },
+          { t: "قَ", r: "tafkhim", note: "Твёрдая буква Каф." },
+          { t: "يُّ" },
+          { t: "و", r: "madd", note: "Мадд арид при остановке." },
+          { t: "مُ " },
+          { t: "ۚ", r: "waqf_ok", note: "Знак «ج» (джаиз — разрешённая остановка): можно остановиться или продолжить." },
+          { t: " لَ" },
+          { t: "ا", r: "madd", note: "Мадд табии." },
+          { t: " تَأْخُذُهُۥ سِنَ" },
+          { t: "ةٌ", r: "ghunnah", note: "Идгам с гунной: танвин переходит в букву Вау (و) с назализацией." },
+          { t: " وَلَ" },
+          { t: "ا", r: "madd", note: "Мадд табии." },
+          { t: " نَوْمٌ " },
+          { t: "ۚ", r: "waqf_ok", note: "Знак «ج» (джаиз — разрешённая остановка)." },
+          { t: " لَّهُۥ مَ" },
+          { t: "ا", r: "madd", note: "Мадд табии." },
+          { t: " فِ" },
+          { t: "ي", r: "madd", note: "При слитном чтении буква Йа не тянется." },
+          { t: " ٱل", r: "silent", note: "Лям шамсия не читается." },
+          { t: "سَّمَ" },
+          { t: "ـٰ", r: "madd", note: "Мадд табии." },
+          { t: "وَ" },
+          { t: "ٰ", r: "madd", note: "Мадд табии." },
+          { t: "تِ وَمَ" },
+          { t: "ا", r: "madd", note: "Мадд табии." },
+          { t: " فِ" },
+          { t: "ي", r: "madd", note: "Не тянется при слитном чтении." },
+          { t: " ٱ", r: "silent", note: "Хамзатуль-васль." },
+          { t: "لْأَ" },
+          { t: "رْ", r: "tafkhim", note: "Буква Ра с сукуном после фатхи читается твёрдо." },
+          { t: "ضِ", r: "tafkhim", note: "Твёрдая буква Дад." },
+          { t: " ۗ", r: "waqf_ok", note: "Знак «قلى» (аль-вакфу авля — остановка предпочтительнее): лучше сделать паузу." },
+          { t: " مَ" },
+          { t: "ن", r: "ikhfa", note: "Ихфа: Нун с сукуном скрывается перед буквой Заль (ذ) с гунной." },
+          { t: " ذَا " },
+          { t: "ٱ", r: "silent", note: "Хамзатуль-васль." },
+          { t: "لَّذِ" },
+          { t: "ي", r: "madd", note: "Мадд табии." },
+          { t: " يَشْفَعُ عِ" },
+          { t: "ن", r: "ikhfa", note: "Ихфа: Нун с сукуном скрывается перед буквой Даль (د)." },
+          { t: "دَهُۥٓ إِلَّ" },
+          { t: "ا", r: "madd", note: "Мадд табии." },
+          { t: " بِإِذْنِهِۦ " },
+          { t: "ۚ", r: "waqf_ok", note: "Знак «ج» (джаиз — разрешённая остановка)." },
+          { t: " يَعْلَمُ مَ" },
+          { t: "ا", r: "madd", note: "Мадд табии." },
+          { t: " بَيْنَ أَيْدِ" },
+          { t: "ي", r: "madd", note: "Мадд табии." },
+          { t: "هِمْ وَمَ" },
+          { t: "ا", r: "madd", note: "Мадд табии." },
+          { t: " خَ", r: "tafkhim", note: "Твёрдая буква Ха (خ)." },
+          { t: "لْفَهُمْ " },
+          { t: "ۖ", r: "waqf_ok", note: "Знак «صلى» (аль-васлю авля — продолжение предпочтительнее): лучше читать без остановки." }
+        ]
+      }
     ]
   },
   {
-    title: "112. Аль-Ихляс (Калькаля и Идгам)",
-    segments: [
-      { t: "قُلْ هُوَ ", r: null },
-      { t: "اللَّهُ", r: "tafkhim", note: "Слово «Аллах» после фатхи читается твёрдо." },
-      { t: " أَحَدٌ ﴿١﴾", r: "qalqalah", note: "Большая калькаля: при остановке буква Даль (د) получает сукун и произносится с отзвуком." },
-      { t: " اللَّهُ ", r: null },
-      { t: "الصَّمَدُ ﴿٢﴾", r: "qalqalah", note: "Большая калькаля на букве Даль при остановке." },
-      { t: " لَمْ ", r: null },
-      { t: "يَلِدْ", r: "qalqalah", note: "Малая калькаля: буква Даль с сукуном в середине чтения." },
-      { t: " وَلَمْ ", r: null },
-      { t: "يُولَدْ ﴿٣﴾", r: "qalqalah", note: "Большая калькаля при остановке в конце аята." },
-      { t: " وَلَمْ ", r: null },
-      { t: "يَكُن لَّهُ", r: "idgham", note: "Идгам без гунны: Нун с сукуном полностью сливается с Лям." },
-      { t: " كُفُوًا ", r: "izhar", note: "Изхар: танвин перед хамзой в следующем слове читается ясно." },
-      { t: "أَحَدٌ ﴿٤﴾", r: "qalqalah", note: "Большая калькаля при остановке." }
-    ]
-  },
-  {
-    title: "Пример знаков остановки (Аль-Бакара, 255)",
-    segments: [
-      { t: "اللَّهُ ", r: "tafkhim", note: "Твёрдое чтение слова «Аллах»." },
-      { t: "لَا إِلَـٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ", r: null },
-      { t: "ۚ", r: "waqf_ok", note: "Знак «ج» (Джим): допустимая остановка, смысл закончен." },
-      { t: " لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ", r: "idgham", note: "Идгам с гунной: танвин перед буквой Вау (و) сливается с назализацией." },
-      { t: "ۚ", r: "waqf_ok", note: "Допустимая остановка." },
-      { t: " لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ", r: null },
-      { t: "ۗ", r: "waqf_ok", note: "Знак «قلى» (Каля): лучше остановиться, чем продолжать." },
-      { t: " مَن ذَا", r: "ikhfa", note: "Ихфа: Нун с сукуном скрывается перед буквой Заль (ذ)." },
-      { t: " الَّذِي يَشْفَعُ عِندَهُ ", r: "ikhfa", note: "Ихфа: Нун с сукуном перед буквой Даль (د)." },
-      { t: "إِلَّا بِإِذْنِهِ ", r: null },
-      { t: "ۚ", r: "waqf_ok", note: "Допустимая остановка." },
-      { t: " يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ", r: null },
-      { t: "ۖ", r: "waqf_ok", note: "Знак «صلى» (Саля): остановка разрешена, но продолжить чтение лучше." },
-      { t: " وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ ", r: "idgham", note: "Идгам с гунной: танвин перед буквой Мим (بِشَيْءٍ مِّنْ)." },
-      { t: "عِلْمِهِ ", r: null },
-      { t: "إِلَّا بِمَا شَاءَ ", r: "madd", note: "Мадд муттасиль (4-5 огласовок)." },
-      { t: "ۚ", r: "waqf_ok", note: "Допустимая остановка." }
-    ]
-  },
-  {
-    title: "Пример запрета паузы «لا» (Аль-Маида, 51)",
-    segments: [
-      { t: "إِنَّ اللَّهَ ", r: "ghunnah", note: "Гунна на удвоенной букве Нун (نّ) — тянем 2 огласовки." },
-      { t: "لَا يَهْدِي الْقَوْمَ الظَّالِمِينَ ", r: "tafkhim", note: "Твёрдые буквы Каф и За (ظ)." },
-      { t: "لا", r: "waqf_la", note: "Знак «لا» (Лям-Алиф): ОСТАНОВКА ЗАПРЕЩЕНА! Если остановиться здесь, получится «Аллах не ведёт...», а при продолжении раскрывается полный смысл." }
+    title: "Пример знака запрета остановки «لا» (Аль-Маида, 51)",
+    surahNum: "005",
+    ayahs: [
+      {
+        num: "051",
+        parts: [
+          { t: "إِ" },
+          { t: "نَّ", r: "ghunnah", note: "Гунна на удвоенной букве Нун (نّ) — тянем 2 огласовки." },
+          { t: " ٱ", r: "silent", note: "Хамзатуль-васль." },
+          { t: "للَّ", r: "tafkhim", note: "Твёрдая Лям в слове «Аллах»." },
+          { t: "هَ لَ" },
+          { t: "ا", r: "madd", note: "Мадд табии." },
+          { t: " يَهْدِ" },
+          { t: "ي", r: "madd", note: "Не тянется при слиянии." },
+          { t: " ٱ", r: "silent", note: "Хамзатуль-васль." },
+          { t: "لْ" },
+          { t: "قَ", r: "tafkhim", note: "Твёрдая буква Каф." },
+          { t: "وْمَ " },
+          { t: "ٱل", r: "silent", note: "Лям шамсия не читается." },
+          { t: "ظَّ", r: "tafkhim", note: "Твёрдая буква За (ظ)." },
+          { t: "ـٰ", r: "madd", note: "Мадд табии." },
+          { t: "لِمِ" },
+          { t: "ي", r: "madd", note: "Мадд арид." },
+          { t: "نَ " },
+          { t: "لا", r: "waqf_la", note: "Знак «لا» (ля такыф — не останавливайся): ОСТАНОВКА ЗАПРЕЩЕНА! Пауза здесь оборвёт предложение и исказит смысл." }
+        ]
+      }
     ]
   }
 ];
-
 let currentSurah = 0;
 let activeFilter = null;
 let mode = "learn";
 let score = 0;
 let total = 0;
+let currentAudio = null;
+let playingBtn = null;
 
 const surahSelect = document.getElementById("surahSelect");
 const legend = document.getElementById("legend");
@@ -113,6 +357,7 @@ const ayahBox = document.getElementById("ayahBox");
 const infoPanel = document.getElementById("infoPanel");
 const btnLearn = document.getElementById("modeLearn");
 const btnQuiz = document.getElementById("modeQuiz");
+const themeToggle = document.getElementById("themeToggle");
 
 SURAHS.forEach((s, i) => {
   const opt = document.createElement("option");
@@ -121,14 +366,21 @@ SURAHS.forEach((s, i) => {
   surahSelect.appendChild(opt);
 });
 
+function getRuleColor(ruleKey) {
+  const isDark = document.body.classList.contains("dark");
+  return isDark ? RULES[ruleKey].darkColor : RULES[ruleKey].color;
+}
+
 function renderLegend() {
   legend.innerHTML = "";
   Object.entries(RULES).forEach(([key, val]) => {
     const tag = document.createElement("span");
     tag.className = "tag" + (activeFilter === key ? " selected" : "");
-    tag.style.background = val.color;
-    tag.style.color = val.text;
-    tag.textContent = val.name;
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.background = getRuleColor(key);
+    tag.appendChild(dot);
+    tag.appendChild(document.createTextNode(val.name));
     tag.onclick = () => {
       activeFilter = activeFilter === key ? null : key;
       renderLegend();
@@ -138,42 +390,86 @@ function renderLegend() {
   });
 }
 
+function playAyahAudio(surahNum, ayahNum, btn) {
+  if (currentAudio) {
+    currentAudio.pause();
+    if (playingBtn) playingBtn.classList.remove("playing");
+    if (playingBtn === btn) {
+      currentAudio = null;
+      playingBtn = null;
+      return;
+    }
+  }
+  const url = `${AUDIO_BASE}${surahNum}${ayahNum}.mp3`;
+  currentAudio = new Audio(url);
+  playingBtn = btn;
+  btn.classList.add("playing");
+  currentAudio.play().catch(() => {
+    btn.classList.remove("playing");
+    infoPanel.innerHTML = `<p class="rule-desc">Не удалось загрузить аудио аята. Проверьте интернет (прослушанные аяты сохраняются в кэш для работы офлайн).</p>`;
+  });
+  currentAudio.onended = () => {
+    btn.classList.remove("playing");
+    currentAudio = null;
+    playingBtn = null;
+  };
+}
+
 function renderSurah() {
   ayahBox.innerHTML = "";
-  SURAHS[currentSurah].segments.forEach((seg) => {
-    const span = document.createElement("span");
-    span.textContent = seg.t;
-    if (seg.r) {
-      const rule = RULES[seg.r];
-      span.className = "seg" + (seg.r.startsWith("waqf") ? " waqf" : "");
-      if (!activeFilter || activeFilter === seg.r) {
-        span.style.background = rule.color;
-        span.style.color = rule.text;
+  const surah = SURAHS[currentSurah];
+
+  surah.ayahs.forEach((ayah) => {
+    const row = document.createElement("div");
+    row.className = "ayah-row";
+
+    const playBtn = document.createElement("button");
+    playBtn.className = "play-btn";
+    playBtn.textContent = "🔊";
+    playBtn.title = "Слушать аят (Махмуд Халиль аль-Хусари)";
+    playBtn.onclick = () => playAyahAudio(surah.surahNum, ayah.num, playBtn);
+    row.appendChild(playBtn);
+
+    ayah.parts.forEach((part) => {
+      if (!part.r) {
+        row.appendChild(document.createTextNode(part.t));
       } else {
-        span.style.opacity = "0.35";
+        const span = document.createElement("span");
+        span.textContent = part.t;
+        span.className = "tj" + (part.r.startsWith("waqf") ? " waqf-mark" : "");
+        span.style.color = getRuleColor(part.r);
+
+        if (activeFilter && activeFilter !== part.r) {
+          span.classList.add("dimmed");
+        }
+
+        span.onclick = () => handlePartClick(part);
+        row.appendChild(span);
       }
-      span.onclick = () => handleSegmentClick(seg);
-    }
-    ayahBox.appendChild(span);
+    });
+
+    ayahBox.appendChild(row);
   });
 }
 
-function handleSegmentClick(seg) {
-  const rule = RULES[seg.r];
+function handlePartClick(part) {
+  const rule = RULES[part.r];
+  const color = getRuleColor(part.r);
+
   if (mode === "learn") {
     infoPanel.innerHTML = `
-      <div class="rule-title">${rule.name}</div>
-      <p class="rule-desc"><strong>В этом месте:</strong> ${seg.note}</p>
-      <p class="rule-desc"><strong>Общее правило:</strong> ${rule.desc}</p>
+      <div class="rule-title" style="color:${color}">${rule.name}</div>
+      <p class="rule-desc"><strong>Разбор фрагмента «${part.t.trim()}»:</strong> ${part.note}</p>
+      <p class="rule-desc"><strong>Правило мусхафа:</strong> ${rule.desc}</p>
     `;
   } else {
-    const keys = Object.keys(RULES).filter(k => k !== seg.r);
+    const keys = Object.keys(RULES).filter(k => k !== part.r);
     const shuffled = keys.sort(() => 0.5 - Math.random()).slice(0, 3);
-    const options = [...shuffled, seg.r].sort(() => 0.5 - Math.random());
+    const options = [...shuffled, part.r].sort(() => 0.5 - Math.random());
 
     infoPanel.innerHTML = `
       <div class="quiz-header">
-        <div class="rule-title">Какое правило применяется в фрагменте «${seg.t.trim()}»?</div>
+        <div class="rule-title">Какое правило выделено в «${part.t.trim()}»?</div>
         <div class="score">Счёт: ${score} / ${total}</div>
       </div>
       <div class="quiz-options" id="quizOpts"></div>
@@ -191,13 +487,13 @@ function handleSegmentClick(seg) {
         if (answered) return;
         answered = true;
         total++;
-        if (optKey === seg.r) {
+        if (optKey === part.r) {
           score++;
           b.classList.add("correct");
-          document.getElementById("quizFeedback").innerHTML = `<strong style="color:#166534">Верно!</strong> ${seg.note}`;
+          document.getElementById("quizFeedback").innerHTML = `<strong>Верно!</strong> ${part.note}`;
         } else {
           b.classList.add("wrong");
-          document.getElementById("quizFeedback").innerHTML = `<strong style="color:#991b1b">Ошибка.</strong> Правильный ответ: <b>${rule.name}</b>. ${seg.note}`;
+          document.getElementById("quizFeedback").innerHTML = `<strong>Ошибка.</strong> Правильный ответ: <b>${rule.name}</b>. ${part.note}`;
         }
         document.querySelector(".score").textContent = `Счёт: ${score} / ${total}`;
       };
@@ -205,6 +501,14 @@ function handleSegmentClick(seg) {
     });
   }
 }
+
+themeToggle.onclick = () => {
+  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.contains("dark");
+  themeToggle.textContent = isDark ? "☀️ День" : "🌙 Ночь";
+  renderLegend();
+  renderSurah();
+};
 
 surahSelect.onchange = (e) => {
   currentSurah = Number(e.target.value);
@@ -215,14 +519,14 @@ btnLearn.onclick = () => {
   mode = "learn";
   btnLearn.classList.add("active");
   btnQuiz.classList.remove("active");
-  infoPanel.innerHTML = `<p class="rule-desc">Режим обучения: нажмите на любой выделенный участок или знак остановки.</p>`;
+  infoPanel.innerHTML = `<p class="rule-desc">Режим обучения: нажмите на любую цветную букву или знак остановки.</p>`;
 };
 
 btnQuiz.onclick = () => {
   mode = "quiz";
   btnQuiz.classList.add("active");
   btnLearn.classList.remove("active");
-  infoPanel.innerHTML = `<p class="rule-desc">Режим проверки: нажмите на любой подсвеченный фрагмент в тексте, чтобы угадать правило! Счёт: ${score} / ${total}</p>`;
+  infoPanel.innerHTML = `<p class="rule-desc">Режим проверки: нажмите на цветную букву в тексте, чтобы угадать правило! Счёт: ${score} / ${total}</p>`;
 };
 
 renderLegend();
