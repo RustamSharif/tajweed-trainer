@@ -352,3 +352,13 @@ body.dark .ayah-row.active-ayah {
 .tj-tooltip.hidden {
   display: none;
 }
+.app-footer {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+body.dark .app-footer {
+  color: var(--muted);
+}
