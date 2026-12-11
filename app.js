@@ -1044,7 +1044,12 @@ function renderSurah() {
           span.classList.add("dimmed");
         }
 
-        span.onclick = () => handlePartClick(part);
+                span.onclick = (e) => {
+          handlePartClick(part);
+          if (window.matchMedia("(hover: none)").matches) {
+            showTooltip(e, RULES[part.r].name, getRuleColor(part.r), true);
+          }
+        };
         row.appendChild(span);
       }
     });
@@ -1158,29 +1163,45 @@ installHelpBtn.onmouseleave = () => hideTooltip();
 const tooltipEl = document.createElement("div");
 tooltipEl.className = "tj-tooltip hidden";
 document.body.appendChild(tooltipEl);
+let tooltipTimer = null;
 
-function showTooltip(e, text, color) {
+function showTooltip(e, text, color, autoHide = false) {
   if (mode === "quiz") return;
+  clearTimeout(tooltipTimer);
   tooltipEl.textContent = text;
   tooltipEl.style.borderColor = color;
   tooltipEl.classList.remove("hidden");
   moveTooltip(e);
+
+  if (autoHide) {
+    tooltipTimer = setTimeout(() => {
+      hideTooltip();
+    }, 2000);
+  }
 }
 
 function moveTooltip(e) {
   const rect = tooltipEl.getBoundingClientRect();
   const margin = 12;
-  let left = e.clientX - rect.width / 2;
-  let top = e.clientY - rect.height - 14;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+  let left = clientX - rect.width / 2;
+  let top = clientY - rect.height - 14;
 
   if (left < margin) left = margin;
   if (left + rect.width > window.innerWidth - margin) {
     left = window.innerWidth - rect.width - margin;
   }
   if (top < margin) {
-    top = e.clientY + 20;
+    top = clientY + 20;
   }
 
   tooltipEl.style.left = left + "px";
   tooltipEl.style.top = top + "px";
+}
+
+function hideTooltip() {
+  clearTimeout(tooltipTimer);
+  tooltipEl.classList.add("hidden");
 }
