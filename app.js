@@ -1168,10 +1168,19 @@ function showTooltip(e, text, color) {
 }
 
 function moveTooltip(e) {
-  tooltipEl.style.left = e.clientX + "px";
-  tooltipEl.style.top = e.clientY + "px";
-}
+  const rect = tooltipEl.getBoundingClientRect();
+  const margin = 12;
+  let left = e.clientX - rect.width / 2;
+  let top = e.clientY - rect.height - 14;
 
-function hideTooltip() {
-  tooltipEl.classList.add("hidden");
+  if (left < margin) left = margin;
+  if (left + rect.width > window.innerWidth - margin) {
+    left = window.innerWidth - rect.width - margin;
+  }
+  if (top < margin) {
+    top = e.clientY + 20;
+  }
+
+  tooltipEl.style.left = left + "px";
+  tooltipEl.style.top = top + "px";
 }
