@@ -826,6 +826,9 @@ function renderLegend() {
   catRow.style.borderBottom = "1px solid var(--border)";
 
   CATEGORIES.forEach(c => {
+    if (c.id === "all" && window.addRareCatBtn) {
+      window.addRareCatBtn(catRow);
+    }
     const btn = document.createElement("button");
     btn.textContent = c.label;
     btn.style.padding = "4px 10px";
@@ -861,7 +864,6 @@ function renderLegend() {
     legend.appendChild(tag);
   });
 
-  if (window.addRareCatBtn) window.addRareCatBtn();
 }
 
 function stopAudio() {
