@@ -1,9 +1,9 @@
 :root {
-  --bg: #eef2ee;
-  --card: #f8faf8;
-  --text: #1e293b;
-  --muted: #52606d;
-  --border: #d5dfd7;
+  --bg: #e8e4d9;
+  --card: #f5f2eb;
+  --text: #22201d;
+  --muted: #5c5850;
+  --border: #d3cdc0;
   --primary: #0f766e;
   --primary-soft: #ccfbf1;
   --ayah-bg: #faf7f0;
@@ -29,11 +29,13 @@ body.dark {
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
   color: var(--text);
   padding: 16px;
   line-height: 1.5;
-  transition: background 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .app {

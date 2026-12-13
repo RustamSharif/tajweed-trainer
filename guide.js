@@ -243,7 +243,8 @@ function playLetterSound(item) {
   tabSifat.onclick = () => renderSifat(0, false);
   tabAdab.onclick = renderAdabs;
 
-  guideBtn.onclick = () => {
+  guideBtn.onclick = (e) => {
+    e.stopPropagation();
     renderSifat(0, false);
     modal.classList.remove("hidden");
   };
