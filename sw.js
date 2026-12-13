@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tajweed-trainer-v42';
+const CACHE_NAME = 'tajweed-trainer-v45';
 const ASSETS = [
   './',
   './index.html',
@@ -32,7 +32,11 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) return cachedResponse;
       return fetch(event.request).then((networkResponse) => {
-        if (event.request.url.includes('everyayah.com')) {
+        if (
+          event.request.url.includes('everyayah.com') ||
+          event.request.url.includes('/audio/') ||
+          event.request.url.includes('/audio_male/')
+        ) {
           const clone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }

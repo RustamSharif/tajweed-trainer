@@ -114,10 +114,10 @@ const RULES = {
 };
 
 const CATEGORIES = [
-  { id: "all", label: "Все правила" },
   { id: "base", label: "Базовый таджвид" },
   { id: "wasl_waqf", label: "Васль, Вакф и Лин" },
-  { id: "ra_marks", label: "Буква «Ра» и знаки" }
+  { id: "ra_marks", label: "Буква «Ра» и знаки" },
+  { id: "all", label: "Все правила" }
 ];
 
 const AUDIO_DOMAIN = "https://everyayah.com";

@@ -57,16 +57,12 @@ function playLetterSound(item) {
     letterAudio.pause();
     letterAudio = null;
   }
-  letterAudio = new Audio("./audio/" + item.audio);
-  if (voiceGender === "male") {
-    letterAudio.preservesPitch = false;
-    letterAudio.mozPreservesPitch = false;
-    letterAudio.webkitPreservesPitch = false;
-    letterAudio.playbackRate = 0.84;
-  } else {
-    letterAudio.playbackRate = 1.0;
-  }
-  letterAudio.play().catch(() => { });
+  const folder = voiceGender === "male" ? "./audio_male/" : "./audio/";
+  letterAudio = new Audio(folder + item.audio);
+  letterAudio.play().catch(() => {
+    const fallback = new Audio("./audio/" + item.audio);
+    fallback.play().catch(() => { });
+  });
 }
 
 (function initGuideModal() {
