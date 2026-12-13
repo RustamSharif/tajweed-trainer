@@ -1152,4 +1152,3 @@ function hideTooltip() {
   clearTimeout(tooltipTimer);
   tooltipEl.classList.add("hidden");
 }
-";
