@@ -57,12 +57,16 @@ function playLetterSound(item) {
     letterAudio.pause();
     letterAudio = null;
   }
-  const folder = voiceGender === "male" ? "./audio_male/" : "./audio/";
-  letterAudio = new Audio(folder + item.audio);
-  letterAudio.play().catch(() => {
-    const fallback = new Audio("./audio/" + item.audio);
-    fallback.play().catch(() => { });
-  });
+  letterAudio = new Audio("./audio/" + item.audio);
+  if (voiceGender === "male") {
+    letterAudio.preservesPitch = false;
+    letterAudio.mozPreservesPitch = false;
+    letterAudio.webkitPreservesPitch = false;
+    letterAudio.playbackRate = 0.84;
+  } else {
+    letterAudio.playbackRate = 1.0;
+  }
+  letterAudio.play().catch(() => { });
 }
 
 (function initGuideModal() {
@@ -127,6 +131,7 @@ function playLetterSound(item) {
 
   function renderSifat(selectedIdx = 0, autoPlay = false) {
     setActiveTab(tabSifat);
+    voiceToggleBtn.style.display = "inline-flex";
     const item = SIFAT_LETTERS[selectedIdx];
     if (autoPlay) playLetterSound(item);
 
@@ -190,6 +195,7 @@ function playLetterSound(item) {
 
   function renderAdabs() {
     setActiveTab(tabAdab);
+    voiceToggleBtn.style.display = "none";
     guideBody.innerHTML = "";
     ADABS_LIST.forEach(a => {
       const box = document.createElement("div");
@@ -216,6 +222,7 @@ function playLetterSound(item) {
 
   function renderRare() {
     [tabSifat, tabAdab].forEach(b => b.classList.remove("active"));
+    voiceToggleBtn.style.display = "none";
     guideBody.innerHTML = "";
     RARE_SIGNS_LIST.forEach(r => {
       const box = document.createElement("div");

@@ -783,7 +783,7 @@ const SURAHS = [
 ];
 
 let currentSurah = 0;
-let activeCategory = "all";
+let activeCategory = "base";
 let activeFilter = null;
 let mode = "learn";
 let score = 0;
