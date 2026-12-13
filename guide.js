@@ -84,7 +84,7 @@ function playLetterSound(item) {
   const guideBtn = document.createElement("button");
   guideBtn.id = "guideBtn";
   guideBtn.textContent = "📖 Справочник";
-  guideBtn.title = "Сыфаты букв, Адабы и редкие знаки";
+  guideBtn.title = "Сыфаты букв и Адабы чтения";
   controls.insertBefore(guideBtn, document.getElementById("themeToggle"));
 
   const modal = document.createElement("div");
@@ -96,21 +96,23 @@ function playLetterSound(item) {
         <strong>📖 Справочник таджвида</strong>
         <button class="close-btn" id="closeGuideBtn">✕</button>
       </div>
-       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
-   <div style="display:flex; gap:6px;">
-     <button class="active" id="tabSifat">Сыфаты букв (28)</button>
-     <button id="tabAdab">Адабы чтения</button>
-   </div>
-   <button id="voiceToggleBtn" style="font-size:0.82rem; padding:6px 10px;">🎙 Мужской</button>
- </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+        <div style="display:flex; gap:6px;">
+          <button class="active" id="tabSifat">Сыфаты букв (28)</button>
+          <button id="tabAdab">Адабы чтения</button>
+        </div>
+        <button id="voiceToggleBtn" style="font-size:0.82rem; padding:6px 10px;">🎙 Мужской</button>
+      </div>
+      <div id="guideBody"></div>
+    </div>
   `;
   document.body.appendChild(modal);
 
   const guideBody = document.getElementById("guideBody");
   const tabSifat = document.getElementById("tabSifat");
   const tabAdab = document.getElementById("tabAdab");
-  const tabRare = document.getElementById("tabRare");
   const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+
   voiceToggleBtn.textContent = voiceGender === "male" ? "🎙 Мужской" : "🎙 Женский";
   voiceToggleBtn.onclick = () => {
     voiceGender = voiceGender === "male" ? "female" : "male";
@@ -118,9 +120,8 @@ function playLetterSound(item) {
     voiceToggleBtn.textContent = voiceGender === "male" ? "🎙 Мужской" : "🎙 Женский";
   };
 
-
   function setActiveTab(activeBtn) {
-    [tabSifat, tabRare].forEach(b => b.classList.remove("active"));
+    [tabSifat, tabAdab].forEach(b => b.classList.remove("active"));
     activeBtn.classList.add("active");
   }
 
@@ -148,36 +149,45 @@ function playLetterSound(item) {
     topRow.style.alignItems = "center";
     topRow.style.gap = "8px";
     topRow.style.marginBottom = "8px";
+
     const titleSpan = document.createElement("div");
     titleSpan.style.fontSize = "1.08rem";
     titleSpan.style.fontWeight = "700";
     titleSpan.style.color = "var(--primary)";
     titleSpan.textContent = "Буква «" + item.name + "» (" + item.l + ")";
+
     const replayBtn = document.createElement("button");
     replayBtn.id = "replayLetterBtn";
     replayBtn.textContent = "🔊 Звук";
     replayBtn.style.padding = "4px 10px";
     replayBtn.style.fontSize = "0.82rem";
     replayBtn.onclick = () => playLetterSound(item);
+
     topRow.appendChild(titleSpan);
     topRow.appendChild(replayBtn);
+
     const pPairs = document.createElement("p");
     pPairs.style.margin = "0 0 8px 0";
     pPairs.style.fontSize = "0.9rem";
     pPairs.textContent = "Парные сыфаты (5 основных): " + item.pairs.join(" • ");
+
     const pSingle = document.createElement("p");
     pSingle.style.margin = "0";
     pSingle.style.fontSize = "0.9rem";
     pSingle.textContent = "Одиночный сыфат: " + item.single;
+
     card.appendChild(topRow);
     card.appendChild(pPairs);
     card.appendChild(pSingle);
+
     guideBody.innerHTML = gridHtml;
     guideBody.appendChild(card);
+
     guideBody.querySelectorAll(".sifat-letter-btn").forEach(btn => {
       btn.onclick = () => renderSifat(Number(btn.dataset.idx), true);
     });
   }
+
   function renderAdabs() {
     setActiveTab(tabAdab);
     guideBody.innerHTML = "";
@@ -186,59 +196,70 @@ function playLetterSound(item) {
       box.style.marginBottom = "10px";
       box.style.paddingBottom = "8px";
       box.style.borderBottom = "1px dashed var(--border)";
+
       const t = document.createElement("div");
       t.style.fontWeight = "700";
       t.style.color = "var(--primary)";
       t.style.fontSize = "0.95rem";
       t.textContent = a.title;
+
       const d = document.createElement("div");
       d.style.fontSize = "0.88rem";
       d.style.marginTop = "2px";
       d.textContent = a.text;
+
       box.appendChild(t);
       box.appendChild(d);
       guideBody.appendChild(box);
     });
   }
+
   function renderRare() {
-    setActiveTab(tabRare);
+    [tabSifat, tabAdab].forEach(b => b.classList.remove("active"));
     guideBody.innerHTML = "";
     RARE_SIGNS_LIST.forEach(r => {
       const box = document.createElement("div");
       box.style.marginBottom = "10px";
       box.style.paddingBottom = "8px";
       box.style.borderBottom = "1px dashed var(--border)";
+
       const t = document.createElement("div");
       t.style.fontWeight = "700";
       t.style.color = "var(--primary)";
       t.style.fontSize = "0.95rem";
       t.textContent = r.sign + " — " + r.title;
+
       const d = document.createElement("div");
       d.style.fontSize = "0.88rem";
       d.style.marginTop = "2px";
       d.textContent = r.desc;
+
       box.appendChild(t);
       box.appendChild(d);
       guideBody.appendChild(box);
     });
   }
+
   tabSifat.onclick = () => renderSifat(0, false);
   tabAdab.onclick = renderAdabs;
-  tabRare.onclick = renderRare;
+
   guideBtn.onclick = () => {
     renderSifat(0, false);
     modal.classList.remove("hidden");
   };
+
   document.getElementById("closeGuideBtn").onclick = () => {
     if (letterAudio) letterAudio.pause();
     modal.classList.add("hidden");
   };
+
   modal.onclick = (e) => {
     if (e.target === modal) {
       if (letterAudio) letterAudio.pause();
       modal.classList.add("hidden");
     }
   };
+
   window.addRareCatBtn = function () {
     const catBar = document.querySelector("#legend > div");
     if (!catBar || document.getElementById("rareQuickBtn")) return;
