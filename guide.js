@@ -26,9 +26,9 @@ const SIFAT_LETTERS = [
   { l: "ل", audio: "lam.mp3", name: "Лям", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль (кроме слова Аллах)", "Инфитах", "Изляк"], single: "Инхираф (отклонение кончика языка)" },
   { l: "م", audio: "meem.mp3", name: "Мим", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль", "Инфитах", "Изляк"], single: "Гунна (носовой призвук)" },
   { l: "ن", audio: "noon.mp3", name: "Нун", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль", "Инфитах", "Изляк"], single: "Гунна (носовой призвук)" },
-  { l: "هـ", audio: "haa2.mp3", name: "Ха (глубокая)", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "و", audio: "waw.mp3", name: "Уау", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Лин (мягкость при сукуне после фатхи)" },
-  { l: "ي", audio: "yaa.mp3", name: "Йа", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Лин (мягкость при сукуне после фатхи)" }
+  { l: "هـ", audio: "waw.mp3", name: "Ха (глубокая)", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "و", audio: "haa2.mp3", name: "Уау", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Лин (мягкость при сукуне после фатхи)" },
+  { l: "ي", audio: "029-yaa.mp3", name: "Йа", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Лин (мягкость при сукуне после фатхи)" }
 ];
 
 const ADABS_LIST = [
@@ -57,12 +57,13 @@ function playLetterSound(item) {
     letterAudio.pause();
     letterAudio = null;
   }
-  const folder = voiceGender === "male" ? "./audio_male/" : "./audio/";
-  letterAudio = new Audio(folder + item.audio);
-  letterAudio.play().catch(() => {
-    const fallback = new Audio("./audio/" + item.audio);
-    fallback.play().catch(() => { });
-  });
+  if (voiceGender === "male") {
+    letterAudio = new Audio("./audio_male/" + item.audio);
+  } else {
+    const femaleFile = item.audio.replace("029-", "");
+    letterAudio = new Audio("./audio/" + femaleFile);
+  }
+  letterAudio.play().catch(() => { });
 }
 
 (function initGuideModal() {
@@ -226,11 +227,29 @@ function playLetterSound(item) {
       box.style.paddingBottom = "8px";
       box.style.borderBottom = "1px dashed var(--border)";
 
-      const t = document.createElement("div");
+      c      const t = document.createElement("div");
       t.style.fontWeight = "700";
       t.style.color = "var(--primary)";
       t.style.fontSize = "0.95rem";
-      t.textContent = r.sign + " — " + r.title;
+      t.style.display = "flex";
+      t.style.alignItems = "center";
+      t.style.gap = "8px";
+
+      const arBadge = document.createElement("span");
+      arBadge.style.fontFamily = "'Amiri', 'Scheherazade New', serif";
+      arBadge.style.fontSize = "1.55rem";
+      arBadge.style.color = "var(--text)";
+      arBadge.style.background = "var(--ayah-bg)";
+      arBadge.style.padding = "2px 10px";
+      arBadge.style.borderRadius = "8px";
+      arBadge.style.border = "1px solid var(--border)";
+      arBadge.textContent = r.sign;
+
+      const titleText = document.createElement("span");
+      titleText.textContent = r.title;
+
+      t.appendChild(arBadge);
+      t.appendChild(titleText);
 
       const d = document.createElement("div");
       d.style.fontSize = "0.88rem";
