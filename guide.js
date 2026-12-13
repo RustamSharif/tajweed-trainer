@@ -1,4 +1,4 @@
-const SIFAT_LETTERS = [
+const LETTER_AUDIO_BASE = "./audio/"[
   { l: "ا / ء", name: "Алиф / Хамза", pairs: ["Джахр (звонкость)", "Шидда (смычка)", "Истифаль (мягкость)", "Инфитах (раскрытие)", "Исмат (тяжесть)"], single: "Нет одиночных сыфатов" },
   { l: "ب", name: "Ба", pairs: ["Джахр", "Шидда", "Истифаль", "Инфитах", "Изляк (лёгкость)"], single: "Калькаля (отзвук)" },
   { l: "ت", name: "Та", pairs: ["Хамс (придыхание)", "Шидда", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
@@ -148,10 +148,10 @@ const RARE_SIGNS_LIST = [
   tabSifat.onclick = () => renderSifat(0);
   tabAdab.onclick = renderAdabs;
   tabRare.onclick = renderRare;
-guideBtn.onclick = () => {
-renderSifat(0);
-modal.classList.remove("hidden");
-};
-document.getElementById("closeGuideBtn").onclick = () => modal.classList.add("hidden");
-modal.onclick = (e) => { if (e.target === modal) modal.classList.add("hidden"); };
+  guideBtn.onclick = () => {
+    renderSifat(0);
+    modal.classList.remove("hidden");
+  };
+  document.getElementById("closeGuideBtn").onclick = () => modal.classList.add("hidden");
+  modal.onclick = (e) => { if (e.target === modal) modal.classList.add("hidden"); };
 })();
