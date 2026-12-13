@@ -49,6 +49,18 @@ const RARE_SIGNS_LIST = [
 
 (function initGuideModal() {
   const controls = document.querySelector(".controls");
+  const headerEl = document.querySelector("header");
+  const titleEl = headerEl ? headerEl.querySelector("h1") : null;
+  const installBtn = document.getElementById("installHelpBtn");
+
+  if (headerEl && titleEl && installBtn) {
+    const topBar = document.createElement("div");
+    topBar.className = "header-top-bar";
+    headerEl.insertBefore(topBar, titleEl);
+    topBar.appendChild(titleEl);
+    topBar.appendChild(installBtn);
+  }
+
   if (!controls) return;
 
   const guideBtn = document.createElement("button");
