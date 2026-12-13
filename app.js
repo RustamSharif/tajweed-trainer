@@ -959,10 +959,7 @@ function renderSurah() {
         span.onmousemove = (e) => moveTooltip(e);
         span.onmouseleave = () => hideTooltip();
 
-        const isCategoryMismatch = activeCategory !== "all" && RULES[part.r].cat !== activeCategory;
-        const isRuleMismatch = activeFilter && activeFilter !== part.r;
-
-        if (isCategoryMismatch || isRuleMismatch) {
+                if (activeFilter && activeFilter !== part.r) {
           span.classList.add("dimmed");
         }
 
