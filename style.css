@@ -1,12 +1,12 @@
 :root {
-  --bg: #f8fafc;
-  --card: #ffffff;
+  --bg: #eef2ee;
+  --card: #f8faf8;
   --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
+  --muted: #52606d;
+  --border: #d5dfd7;
   --primary: #0f766e;
   --primary-soft: #ccfbf1;
-  --ayah-bg: #fffdf9;
+  --ayah-bg: #faf7f0;
   --active-ayah: #fef3c7;
 }
 

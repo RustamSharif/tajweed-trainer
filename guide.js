@@ -50,22 +50,18 @@ const RARE_SIGNS_LIST = [
 ];
 
 let letterAudio = null;
+let voiceGender = localStorage.getItem("tajweed_voice") || "male";
 
 function playLetterSound(item) {
   if (letterAudio) {
     letterAudio.pause();
     letterAudio = null;
   }
-  const url = LETTER_AUDIO_BASE + item.audio;
-  letterAudio = new Audio(url);
+  const folder = voiceGender === "male" ? "./audio_male/" : "./audio/";
+  letterAudio = new Audio(folder + item.audio);
   letterAudio.play().catch(() => {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(item.l.split(" ")[0]);
-      utter.lang = "ar-SA";
-      utter.rate = 0.85;
-      window.speechSynthesis.speak(utter);
-    }
+    const fallback = new Audio("./audio/" + item.audio);
+    fallback.play().catch(() => { });
   });
 }
 
@@ -100,13 +96,13 @@ function playLetterSound(item) {
         <strong>📖 Справочник таджвида</strong>
         <button class="close-btn" id="closeGuideBtn">✕</button>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
-        <button class="active" id="tabSifat">Сыфаты букв (28)</button>
-        <button id="tabAdab">Адабы чтения</button>
-        <button id="tabRare">Редкие знаки</button>
-      </div>
-      <div id="guideBody"></div>
-    </div>
+       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+   <div style="display:flex; gap:6px;">
+     <button class="active" id="tabSifat">Сыфаты букв (28)</button>
+     <button id="tabAdab">Адабы чтения</button>
+   </div>
+   <button id="voiceToggleBtn" style="font-size:0.82rem; padding:6px 10px;">🎙 Мужской</button>
+ </div>
   `;
   document.body.appendChild(modal);
 
@@ -114,9 +110,17 @@ function playLetterSound(item) {
   const tabSifat = document.getElementById("tabSifat");
   const tabAdab = document.getElementById("tabAdab");
   const tabRare = document.getElementById("tabRare");
+  const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+  voiceToggleBtn.textContent = voiceGender === "male" ? "🎙 Мужской" : "🎙 Женский";
+  voiceToggleBtn.onclick = () => {
+    voiceGender = voiceGender === "male" ? "female" : "male";
+    localStorage.setItem("tajweed_voice", voiceGender);
+    voiceToggleBtn.textContent = voiceGender === "male" ? "🎙 Мужской" : "🎙 Женский";
+  };
+
 
   function setActiveTab(activeBtn) {
-    [tabSifat, tabAdab, tabRare].forEach(b => b.classList.remove("active"));
+    [tabSifat, tabRare].forEach(b => b.classList.remove("active"));
     activeBtn.classList.add("active");
   }
 
@@ -241,8 +245,6 @@ function playLetterSound(item) {
     const rareQuickBtn = document.createElement("button");
     rareQuickBtn.id = "rareQuickBtn";
     rareQuickBtn.textContent = "Редкие знаки";
-    rareQuickBtn.style.fontSize = "0.78rem";
-    rareQuickBtn.style.padding = "4px 10px";
     rareQuickBtn.onclick = () => {
       renderRare();
       modal.classList.remove("hidden");

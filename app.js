@@ -1055,13 +1055,20 @@ function handlePartClick(part) {
   }
 }
 
+if (localStorage.getItem("tajweed_theme") === "dark") {
+  document.body.classList.add("dark");
+  themeToggle.textContent = "☀️ День";
+}
+
 themeToggle.onclick = () => {
   document.body.classList.toggle("dark");
   const isDark = document.body.classList.contains("dark");
+  localStorage.setItem("tajweed_theme", isDark ? "dark" : "light");
   themeToggle.textContent = isDark ? "☀️ День" : "🌙 Ночь";
   renderLegend();
   renderSurah();
 };
+
 
 surahSelect.onchange = (e) => {
   stopAudio();
