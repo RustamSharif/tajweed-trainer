@@ -873,7 +873,7 @@ function stopAudio() {
   }
   document.querySelectorAll(".ayah-row").forEach(r => r.classList.remove("active-ayah"));
   isPlayingAll = false;
-  playAllBtn.textContent = "▶️ Вся сура";
+  playAllBtn.textContent = "▶️";
   playAllBtn.classList.remove("active");
 }
 
@@ -920,7 +920,7 @@ playAllBtn.onclick = () => {
   } else {
     stopAudio();
     isPlayingAll = true;
-    playAllBtn.textContent = "⏹ Стоп";
+    playAllBtn.textContent = "⏹";
     playAllBtn.classList.add("active");
     playAyahByIndex(0);
   }
