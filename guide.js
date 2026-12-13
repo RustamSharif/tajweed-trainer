@@ -1,4 +1,5 @@
-const LETTER_AUDIO_BASE = "./audio/";
+let letterAudio = null;
+let voiceGender = localStorage.getItem("tajweed_voice") || "male";
 
 const SIFAT_LETTERS = [
   { l: "ا / ء", audio: "alif.mp3", name: "Алиф / Хамза", pairs: ["Джахр (звонкость)", "Шидда (смычка)", "Истифаль (мягкость)", "Инфитах (раскрытие)", "Исмат (тяжесть)"], single: "Нет одиночных сыфатов" },
@@ -48,9 +49,6 @@ const RARE_SIGNS_LIST = [
   { sign: "مَجْرٜىٰهَا", title: "Точка / ромб Ималя (Худ, 11:41)", desc: "Единственное место в риваяте Хафс: фатха наклоняется к кясре, а алиф — к йя. Читается как «МаджрЭха», буква «Ра» звучит мягко." },
   { sign: "ۛ ... ۛ", title: "Три точки Муанака (Аль-Бакара, 2:2)", desc: "Парный знак остановки: можно остановиться только на одном из двух мест, но нельзя останавливаться на обоих сразу." }
 ];
-
-let letterAudio = null;
-let voiceGender = localStorage.getItem("tajweed_voice") || "male";
 
 function playLetterSound(item) {
   if (letterAudio) {
@@ -135,61 +133,50 @@ function playLetterSound(item) {
     let gridHtml = `<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; direction:rtl; margin-bottom:12px;">`;
     SIFAT_LETTERS.forEach((s, i) => {
       const isSel = i === selectedIdx;
-      gridHtml += `<button data-idx="${i}" class="sifat-letter-btn ${isSel ? "active" : ""}" style="font-family:'Amiri',serif; font-size:1.35rem; padding:6px 0; text-align:center;">${s.l}</button>`;
+      gridHtml += `<button data-idx="${i}" class="sifat-letter-btn ${isSel ? " active" : ""}" style="font-family:'Amiri',serif; font-size:1.35rem; padding:6px 0; text-align:center;">${s.l}</button>`;
     });
     gridHtml += `</div>`;
-
     const card = document.createElement("div");
     card.style.background = "var(--ayah-bg)";
     card.style.border = "1px solid var(--border)";
     card.style.borderRadius = "10px";
     card.style.padding = "12px";
-
     const topRow = document.createElement("div");
     topRow.style.display = "flex";
     topRow.style.justifyContent = "space-between";
     topRow.style.alignItems = "center";
     topRow.style.gap = "8px";
     topRow.style.marginBottom = "8px";
-
     const titleSpan = document.createElement("div");
     titleSpan.style.fontSize = "1.08rem";
     titleSpan.style.fontWeight = "700";
     titleSpan.style.color = "var(--primary)";
     titleSpan.textContent = "Буква «" + item.name + "» (" + item.l + ")";
-
     const replayBtn = document.createElement("button");
     replayBtn.id = "replayLetterBtn";
     replayBtn.textContent = "🔊 Звук";
     replayBtn.style.padding = "4px 10px";
     replayBtn.style.fontSize = "0.82rem";
     replayBtn.onclick = () => playLetterSound(item);
-
     topRow.appendChild(titleSpan);
     topRow.appendChild(replayBtn);
-
     const pPairs = document.createElement("p");
     pPairs.style.margin = "0 0 8px 0";
     pPairs.style.fontSize = "0.9rem";
     pPairs.textContent = "Парные сыфаты (5 основных): " + item.pairs.join(" • ");
-
     const pSingle = document.createElement("p");
     pSingle.style.margin = "0";
     pSingle.style.fontSize = "0.9rem";
     pSingle.textContent = "Одиночный сыфат: " + item.single;
-
     card.appendChild(topRow);
     card.appendChild(pPairs);
     card.appendChild(pSingle);
-
     guideBody.innerHTML = gridHtml;
     guideBody.appendChild(card);
-
     guideBody.querySelectorAll(".sifat-letter-btn").forEach(btn => {
       btn.onclick = () => renderSifat(Number(btn.dataset.idx), true);
     });
   }
-
   function renderAdabs() {
     setActiveTab(tabAdab);
     voiceToggleBtn.style.display = "none";
@@ -199,24 +186,20 @@ function playLetterSound(item) {
       box.style.marginBottom = "10px";
       box.style.paddingBottom = "8px";
       box.style.borderBottom = "1px dashed var(--border)";
-
       const t = document.createElement("div");
       t.style.fontWeight = "700";
       t.style.color = "var(--primary)";
       t.style.fontSize = "0.95rem";
       t.textContent = a.title;
-
       const d = document.createElement("div");
       d.style.fontSize = "0.88rem";
       d.style.marginTop = "2px";
       d.textContent = a.text;
-
       box.appendChild(t);
       box.appendChild(d);
       guideBody.appendChild(box);
     });
   }
-
   function renderRare() {
     [tabSifat, tabAdab].forEach(b => b.classList.remove("active"));
     voiceToggleBtn.style.display = "none";
@@ -226,15 +209,13 @@ function playLetterSound(item) {
       box.style.marginBottom = "10px";
       box.style.paddingBottom = "8px";
       box.style.borderBottom = "1px dashed var(--border)";
-
-      c      const t = document.createElement("div");
+      const t = document.createElement("div");
       t.style.fontWeight = "700";
       t.style.color = "var(--primary)";
       t.style.fontSize = "0.95rem";
       t.style.display = "flex";
       t.style.alignItems = "center";
       t.style.gap = "8px";
-
       const arBadge = document.createElement("span");
       arBadge.style.fontFamily = "'Amiri', 'Scheherazade New', serif";
       arBadge.style.fontSize = "1.55rem";
@@ -244,45 +225,36 @@ function playLetterSound(item) {
       arBadge.style.borderRadius = "8px";
       arBadge.style.border = "1px solid var(--border)";
       arBadge.textContent = r.sign;
-
       const titleText = document.createElement("span");
       titleText.textContent = r.title;
-
       t.appendChild(arBadge);
       t.appendChild(titleText);
-
       const d = document.createElement("div");
       d.style.fontSize = "0.88rem";
-      d.style.marginTop = "2px";
+      d.style.marginTop = "4px";
       d.textContent = r.desc;
-
       box.appendChild(t);
       box.appendChild(d);
       guideBody.appendChild(box);
     });
   }
-
   tabSifat.onclick = () => renderSifat(0, false);
   tabAdab.onclick = renderAdabs;
-
   guideBtn.onclick = (e) => {
     e.stopPropagation();
     renderSifat(0, false);
     modal.classList.remove("hidden");
   };
-
   document.getElementById("closeGuideBtn").onclick = () => {
     if (letterAudio) letterAudio.pause();
     modal.classList.add("hidden");
   };
-
   modal.onclick = (e) => {
     if (e.target === modal) {
       if (letterAudio) letterAudio.pause();
       modal.classList.add("hidden");
     }
   };
-
   window.addRareCatBtn = function () {
     const catBar = document.querySelector("#legend > div");
     if (!catBar || document.getElementById("rareQuickBtn")) return;
