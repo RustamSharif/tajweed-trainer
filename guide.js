@@ -1,33 +1,34 @@
 const LETTER_AUDIO_BASE = "./audio/";
+
 const SIFAT_LETTERS = [
-  { l: "ا / ء", name: "Алиф / Хамза", pairs: ["Джахр (звонкость)", "Шидда (смычка)", "Истифаль (мягкость)", "Инфитах (раскрытие)", "Исмат (тяжесть)"], single: "Нет одиночных сыфатов" },
-  { l: "ب", name: "Ба", pairs: ["Джахр", "Шидда", "Истифаль", "Инфитах", "Изляк (лёгкость)"], single: "Калькаля (отзвук)" },
-  { l: "ت", name: "Та", pairs: ["Хамс (придыхание)", "Шидда", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "ث", name: "Са", pairs: ["Хамс", "Рахава (проточность)", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "ج", name: "Джим", pairs: ["Джахр", "Шидда", "Истифаль", "Инфитах", "Исмат"], single: "Калькаля (отзвук)" },
-  { l: "ح", name: "Ха (мягкая)", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "خ", name: "Ха (твёрдая)", pairs: ["Хамс", "Рахава", "Исти'ля (подъём/твёрдость)", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "د", name: "Даль", pairs: ["Джахр", "Шидда", "Истифаль", "Инфитах", "Исмат"], single: "Калькаля (отзвук)" },
-  { l: "ذ", name: "Заль", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "ر", name: "Ра", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль (кроме твёрдых случаев)", "Инфитах", "Изляк"], single: "Инхираф (отклонение), Такрир (лёгкая вибрация)" },
-  { l: "ز", name: "Зай", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Сафир (свист)" },
-  { l: "س", name: "Син", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Сафир (свист)" },
-  { l: "ش", name: "Шин", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Тафашши (рассеивание воздуха)" },
-  { l: "ص", name: "Сад", pairs: ["Хамс", "Рахава", "Исти'ля (твёрдость)", "Итбак (смыкание)", "Исмат"], single: "Сафир (свист)" },
-  { l: "ض", name: "Дад", pairs: ["Джахр", "Рахава", "Исти'ля (твёрдость)", "Итбак (смыкание)", "Исмат"], single: "Иститаля (удлинение звука по краю языка)" },
-  { l: "ط", name: "Та (твёрдая)", pairs: ["Джахр", "Шидда", "Исти'ля (твёрдость)", "Итбак (смыкание)", "Исмат"], single: "Калькаля (отзвук)" },
-  { l: "ظ", name: "За (твёрдая)", pairs: ["Джахр", "Рахава", "Исти'ля (твёрдость)", "Итбак (смыкание)", "Исмат"], single: "Нет" },
-  { l: "ع", name: "Айн", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "غ", name: "Гайн", pairs: ["Джахр", "Рахава", "Исти'ля (твёрдость)", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "ف", name: "Фа", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Изляк"], single: "Нет" },
-  { l: "ق", name: "Каф", pairs: ["Джахр", "Шидда", "Исти'ля (твёрдость)", "Инфитах", "Исмат"], single: "Калькаля (отзвук)" },
-  { l: "ك", name: "Кяф", pairs: ["Хамс", "Шидда", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "ل", name: "Лям", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль (кроме слова Аллах)", "Инфитах", "Изляк"], single: "Инхираф (отклонение кончика языка)" },
-  { l: "م", name: "Мим", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль", "Инфитах", "Изляк"], single: "Гунна (носовой призвук)" },
-  { l: "ن", name: "Нун", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль", "Инфитах", "Изляк"], single: "Гунна (носовой призвук)" },
-  { l: "هـ", name: "Ха (глубокая)", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
-  { l: "و", name: "Уау", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Лин (мягкость при сукуне после фатхи)" },
-  { l: "ي", name: "Йа", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Лин (мягкость при сукуне после фатхи)" }
+  { l: "ا / ء", audio: "alif.mp3", name: "Алиф / Хамза", pairs: ["Джахр (звонкость)", "Шидда (смычка)", "Истифаль (мягкость)", "Инфитах (раскрытие)", "Исмат (тяжесть)"], single: "Нет одиночных сыфатов" },
+  { l: "ب", audio: "baa.mp3", name: "Ба", pairs: ["Джахр", "Шидда", "Истифаль", "Инфитах", "Изляк (лёгкость)"], single: "Калькаля (отзвук)" },
+  { l: "ت", audio: "taa.mp3", name: "Та", pairs: ["Хамс (придыхание)", "Шидда", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "ث", audio: "thaa.mp3", name: "Са", pairs: ["Хамс", "Рахава (проточность)", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "ج", audio: "jeem.mp3", name: "Джим", pairs: ["Джахр", "Шидда", "Истифаль", "Инфитах", "Исмат"], single: "Калькаля (отзвук)" },
+  { l: "ح", audio: "haa.mp3", name: "Ха (мягкая)", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "خ", audio: "khaa.mp3", name: "Ха (твёрдая)", pairs: ["Хамс", "Рахава", "Исти'ля (подъём/твёрдость)", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "د", audio: "dal.mp3", name: "Даль", pairs: ["Джахр", "Шидда", "Истифаль", "Инфитах", "Исмат"], single: "Калькаля (отзвук)" },
+  { l: "ذ", audio: "thal.mp3", name: "Заль", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "ر", audio: "raa.mp3", name: "Ра", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль (кроме твёрдых случаев)", "Инфитах", "Изляк"], single: "Инхираф (отклонение), Такрир (лёгкая вибрация)" },
+  { l: "ز", audio: "zay.mp3", name: "Зай", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Сафир (свист)" },
+  { l: "س", audio: "seen.mp3", name: "Син", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Сафир (свист)" },
+  { l: "ش", audio: "sheen.mp3", name: "Шин", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Тафашши (рассеивание воздуха)" },
+  { l: "ص", audio: "sad.mp3", name: "Сад", pairs: ["Хамс", "Рахава", "Исти'ля (твёрдость)", "Итбак (смыкание)", "Исмат"], single: "Сафир (свист)" },
+  { l: "ض", audio: "dad.mp3", name: "Дад", pairs: ["Джахр", "Рахава", "Исти'ля (твёрдость)", "Итбак (смыкание)", "Исмат"], single: "Иститаля (удлинение звука по краю языка)" },
+  { l: "ط", audio: "tah.mp3", name: "Та (твёрдая)", pairs: ["Джахр", "Шидда", "Исти'ля (твёрдость)", "Итбак (смыкание)", "Исмат"], single: "Калькаля (отзвук)" },
+  { l: "ظ", audio: "zah.mp3", name: "За (твёрдая)", pairs: ["Джахр", "Рахава", "Исти'ля (твёрдость)", "Итбак (смыкание)", "Исмат"], single: "Нет" },
+  { l: "ع", audio: "ain.mp3", name: "Айн", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "غ", audio: "ghain.mp3", name: "Гайн", pairs: ["Джахр", "Рахава", "Исти'ля (твёрдость)", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "ف", audio: "faa.mp3", name: "Фа", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Изляк"], single: "Нет" },
+  { l: "ق", audio: "qaf.mp3", name: "Каф", pairs: ["Джахр", "Шидда", "Исти'ля (твёрдость)", "Инфитах", "Исмат"], single: "Калькаля (отзвук)" },
+  { l: "ك", audio: "kaf.mp3", name: "Кяф", pairs: ["Хамс", "Шидда", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "ل", audio: "lam.mp3", name: "Лям", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль (кроме слова Аллах)", "Инфитах", "Изляк"], single: "Инхираф (отклонение кончика языка)" },
+  { l: "م", audio: "meem.mp3", name: "Мим", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль", "Инфитах", "Изляк"], single: "Гунна (носовой призвук)" },
+  { l: "ن", audio: "noon.mp3", name: "Нун", pairs: ["Джахр", "Тавассут (среднее)", "Истифаль", "Инфитах", "Изляк"], single: "Гунна (носовой призвук)" },
+  { l: "هـ", audio: "haa2.mp3", name: "Ха (глубокая)", pairs: ["Хамс", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Нет" },
+  { l: "و", audio: "waw.mp3", name: "Уау", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Лин (мягкость при сукуне после фатхи)" },
+  { l: "ي", audio: "yaa.mp3", name: "Йа", pairs: ["Джахр", "Рахава", "Истифаль", "Инфитах", "Исмат"], single: "Лин (мягкость при сукуне после фатхи)" }
 ];
 
 const ADABS_LIST = [
@@ -43,13 +44,32 @@ const RARE_SIGNS_LIST = [
   { sign: "نۨ", title: "Малый Нун (نۨ)", desc: "Встречается в суре Аль-Анбия (21:88) в слове «نُۨجِى» (нунджи). Означает, что вторая буква Нун произносится полностью (скрыто с ихфа перед Джим)." },
   { sign: "سۜ", title: "Малый Син (سۜ)", desc: "Ставится над или под буквой «Сад» (ص). Если «س» сверху (Аль-Бакара 2:245 — يَبْصُۜطُ; Аль-А'раф 7:69 — بَصْۜطَةً), читается ТОЛЬКО «Син». Если снизу (Ат-Тур 52:37 — ٱلْمُصَۜيْطِرُونَ), разрешено читать и «Сад», и «Син»." },
   { sign: "ءَا۬عْجَمِىٌّ", title: "Точка Тасхиль (Фуссылят, 41:44)", desc: "Чёрная точка над вторым алифом означает «Тасхиль» (облегчение): вторая хамза произносится мягко, средне между хамзой и алифом, без резкого толчка." },
-  { sign: "تَأْمَ۫نَّا", title: "Ромб Ишмам (Юсуф, 12:11)", desc: "Знак над буквой Нун означает «Ишмам»: во время удвоенной гунны губы вытягиваются трубочкой (как для даммы), но звук «У» при этом не произносится — это видно только визуально." },
+  { sign: "تَأْمَ۫نَّا", title: "Ромб Ишмам (Юсуф, 12:11)", desc: "Знак над буквой Нун означает «Ишмам»: во время удвоенной гунны губы вытягиваются трубочкой (как для даммы), но звук «У» при этом не произносится." },
   { sign: "مَجْرٜىٰهَا", title: "Точка / ромб Ималя (Худ, 11:41)", desc: "Единственное место в риваяте Хафс: фатха наклоняется к кясре, а алиф — к йя. Читается как «МаджрЭха», буква «Ра» звучит мягко." },
   { sign: "ۛ ... ۛ", title: "Три точки Муанака (Аль-Бакара, 2:2)", desc: "Парный знак остановки: можно остановиться только на одном из двух мест, но нельзя останавливаться на обоих сразу." }
 ];
 
+let letterAudio = null;
+
+function playLetterSound(item) {
+  if (letterAudio) {
+    letterAudio.pause();
+    letterAudio = null;
+  }
+  const url = LETTER_AUDIO_BASE + item.audio;
+  letterAudio = new Audio(url);
+  letterAudio.play().catch(() => {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(item.l.split(" ")[0]);
+      utter.lang = "ar-SA";
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+  });
+}
+
 (function initGuideModal() {
-  const controls = document.querySelector(".controls");
   const headerEl = document.querySelector("header");
   const titleEl = headerEl ? headerEl.querySelector("h1") : null;
   const installBtn = document.getElementById("installHelpBtn");
@@ -62,6 +82,7 @@ const RARE_SIGNS_LIST = [
     topBar.appendChild(installBtn);
   }
 
+  const controls = document.querySelector(".controls");
   if (!controls) return;
 
   const guideBtn = document.createElement("button");
@@ -99,9 +120,11 @@ const RARE_SIGNS_LIST = [
     activeBtn.classList.add("active");
   }
 
-  function renderSifat(selectedIdx = 0) {
+  function renderSifat(selectedIdx = 0, autoPlay = false) {
     setActiveTab(tabSifat);
     const item = SIFAT_LETTERS[selectedIdx];
+    if (autoPlay) playLetterSound(item);
+
     let gridHtml = `<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; direction:rtl; margin-bottom:12px;">`;
     SIFAT_LETTERS.forEach((s, i) => {
       const isSel = i === selectedIdx;
@@ -109,50 +132,122 @@ const RARE_SIGNS_LIST = [
     });
     gridHtml += `</div>`;
 
-    const cardHtml = `
-      <div style="background:var(--ayah-bg); border:1px solid var(--border); border-radius:10px; padding:12px;">
-        <div style="font-size:1.1rem; font-weight:700; color:var(--primary); margin-bottom:6px;">
-          Буква «${item.name}» (<span style="font-family:'Amiri',serif; font-size:1.4rem;">${item.l}</span>)
-        </div>
-        <p style="margin:0 0 8px 0; font-size:0.9rem;"><strong>Парные сыфаты (5 основных):</strong> ${item.pairs.join(" • ")}</p>
-        <p style="margin:0; font-size:0.9rem;"><strong>Одиночный сыфат:</strong> ${item.single}</p>
-      </div>
-    `;
-    guideBody.innerHTML = gridHtml + cardHtml;
+    const card = document.createElement("div");
+    card.style.background = "var(--ayah-bg)";
+    card.style.border = "1px solid var(--border)";
+    card.style.borderRadius = "10px";
+    card.style.padding = "12px";
+
+    const topRow = document.createElement("div");
+    topRow.style.display = "flex";
+    topRow.style.justifyContent = "space-between";
+    topRow.style.alignItems = "center";
+    topRow.style.gap = "8px";
+    topRow.style.marginBottom = "8px";
+    const titleSpan = document.createElement("div");
+    titleSpan.style.fontSize = "1.08rem";
+    titleSpan.style.fontWeight = "700";
+    titleSpan.style.color = "var(--primary)";
+    titleSpan.textContent = "Буква «" + item.name + "» (" + item.l + ")";
+    const replayBtn = document.createElement("button");
+    replayBtn.id = "replayLetterBtn";
+    replayBtn.textContent = "🔊 Звук";
+    replayBtn.style.padding = "4px 10px";
+    replayBtn.style.fontSize = "0.82rem";
+    replayBtn.onclick = () => playLetterSound(item);
+    topRow.appendChild(titleSpan);
+    topRow.appendChild(replayBtn);
+    const pPairs = document.createElement("p");
+    pPairs.style.margin = "0 0 8px 0";
+    pPairs.style.fontSize = "0.9rem";
+    pPairs.textContent = "Парные сыфаты (5 основных): " + item.pairs.join(" • ");
+    const pSingle = document.createElement("p");
+    pSingle.style.margin = "0";
+    pSingle.style.fontSize = "0.9rem";
+    pSingle.textContent = "Одиночный сыфат: " + item.single;
+    card.appendChild(topRow);
+    card.appendChild(pPairs);
+    card.appendChild(pSingle);
+    guideBody.innerHTML = gridHtml;
+    guideBody.appendChild(card);
     guideBody.querySelectorAll(".sifat-letter-btn").forEach(btn => {
-      btn.onclick = () => renderSifat(Number(btn.dataset.idx));
+      btn.onclick = () => renderSifat(Number(btn.dataset.idx), true);
     });
   }
-
   function renderAdabs() {
     setActiveTab(tabAdab);
-    guideBody.innerHTML = ADABS_LIST.map(a => `
-      <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--border);">
-        <div style="font-weight:700; color:var(--primary); font-size:0.95rem;">${a.title}</div>
-        <div style="font-size:0.88rem; margin-top:2px;">${a.text}</div>
-      </div>
-    `).join("");
+    guideBody.innerHTML = "";
+    ADABS_LIST.forEach(a => {
+      const box = document.createElement("div");
+      box.style.marginBottom = "10px";
+      box.style.paddingBottom = "8px";
+      box.style.borderBottom = "1px dashed var(--border)";
+      const t = document.createElement("div");
+      t.style.fontWeight = "700";
+      t.style.color = "var(--primary)";
+      t.style.fontSize = "0.95rem";
+      t.textContent = a.title;
+      const d = document.createElement("div");
+      d.style.fontSize = "0.88rem";
+      d.style.marginTop = "2px";
+      d.textContent = a.text;
+      box.appendChild(t);
+      box.appendChild(d);
+      guideBody.appendChild(box);
+    });
   }
-
   function renderRare() {
     setActiveTab(tabRare);
-    guideBody.innerHTML = RARE_SIGNS_LIST.map(r => `
-      <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--border);">
-        <div style="font-weight:700; color:var(--primary); font-size:0.95rem;">
-          <span style="font-family:'Amiri',serif; font-size:1.35rem; margin-right:6px;">${r.sign}</span> ${r.title}
-        </div>
-        <div style="font-size:0.88rem; margin-top:2px;">${r.desc}</div>
-      </div>
-    `).join("");
+    guideBody.innerHTML = "";
+    RARE_SIGNS_LIST.forEach(r => {
+      const box = document.createElement("div");
+      box.style.marginBottom = "10px";
+      box.style.paddingBottom = "8px";
+      box.style.borderBottom = "1px dashed var(--border)";
+      const t = document.createElement("div");
+      t.style.fontWeight = "700";
+      t.style.color = "var(--primary)";
+      t.style.fontSize = "0.95rem";
+      t.textContent = r.sign + " — " + r.title;
+      const d = document.createElement("div");
+      d.style.fontSize = "0.88rem";
+      d.style.marginTop = "2px";
+      d.textContent = r.desc;
+      box.appendChild(t);
+      box.appendChild(d);
+      guideBody.appendChild(box);
+    });
   }
-
-  tabSifat.onclick = () => renderSifat(0);
+  tabSifat.onclick = () => renderSifat(0, false);
   tabAdab.onclick = renderAdabs;
   tabRare.onclick = renderRare;
   guideBtn.onclick = () => {
-    renderSifat(0);
+    renderSifat(0, false);
     modal.classList.remove("hidden");
   };
-  document.getElementById("closeGuideBtn").onclick = () => modal.classList.add("hidden");
-  modal.onclick = (e) => { if (e.target === modal) modal.classList.add("hidden"); };
+  document.getElementById("closeGuideBtn").onclick = () => {
+    if (letterAudio) letterAudio.pause();
+    modal.classList.add("hidden");
+  };
+  modal.onclick = (e) => {
+    if (e.target === modal) {
+      if (letterAudio) letterAudio.pause();
+      modal.classList.add("hidden");
+    }
+  };
+  window.addRareCatBtn = function () {
+    const catBar = document.querySelector("#legend > div");
+    if (!catBar || document.getElementById("rareQuickBtn")) return;
+    const rareQuickBtn = document.createElement("button");
+    rareQuickBtn.id = "rareQuickBtn";
+    rareQuickBtn.textContent = "Редкие знаки";
+    rareQuickBtn.style.fontSize = "0.78rem";
+    rareQuickBtn.style.padding = "4px 10px";
+    rareQuickBtn.onclick = () => {
+      renderRare();
+      modal.classList.remove("hidden");
+    };
+    catBar.appendChild(rareQuickBtn);
+  };
+  window.addRareCatBtn();
 })();

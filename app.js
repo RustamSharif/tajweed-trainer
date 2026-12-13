@@ -232,7 +232,7 @@ const SURAHS = [
           { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
           { t: "طَ", r: "tafkhim", note: "Твёрдая буква Та." },
           { t: " ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
-                   { t: "لَّذِ" },
+          { t: "لَّذِ" },
           { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
           { t: "نَ أَ" },
           { t: "نْ", r: "izhar", note: "Изхар: Нун с сукуном перед горловой буквой Айн (ع) читается чётко." },
@@ -828,7 +828,7 @@ function renderLegend() {
   CATEGORIES.forEach(c => {
     const btn = document.createElement("button");
     btn.textContent = c.label;
-       btn.style.padding = "4px 10px";
+    btn.style.padding = "4px 10px";
     if (activeCategory === c.id) {
       btn.classList.add("active");
     }
@@ -860,6 +860,8 @@ function renderLegend() {
     };
     legend.appendChild(tag);
   });
+
+  if (window.addRareCatBtn) window.addRareCatBtn();
 }
 
 function stopAudio() {
@@ -959,7 +961,7 @@ function renderSurah() {
         span.onmousemove = (e) => moveTooltip(e);
         span.onmouseleave = () => hideTooltip();
 
-                if (activeFilter && activeFilter !== part.r) {
+        if (activeFilter && activeFilter !== part.r) {
           span.classList.add("dimmed");
         }
 
