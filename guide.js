@@ -256,13 +256,12 @@ function playLetterSound(item) {
       modal.classList.add("hidden");
     }
   };
-  window.addRareCatBtn = function (targetRow) {
+   window.addRareCatBtn = function (targetRow) {
     const catBar = targetRow || document.querySelector("#legend > div");
     if (!catBar || document.getElementById("rareQuickBtn")) return;
     const rareQuickBtn = document.createElement("button");
     rareQuickBtn.id = "rareQuickBtn";
     rareQuickBtn.textContent = "Редкие знаки";
-    rareQuickBtn.style.fontSize = "0.78rem";
     rareQuickBtn.style.padding = "4px 10px";
     rareQuickBtn.onclick = () => {
       renderRare();
@@ -271,5 +270,7 @@ function playLetterSound(item) {
     catBar.appendChild(rareQuickBtn);
   };
 
-  window.addRareCatBtn();
+  if (typeof renderLegend === "function") {
+    renderLegend();
+  }
 })();
