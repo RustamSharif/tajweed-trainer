@@ -218,14 +218,17 @@ function playLetterSound(item) {
       t.style.gap = "8px";
       const arBadge = document.createElement("span");
       arBadge.style.fontFamily = "'Amiri', 'Scheherazade New', serif";
-      arBadge.style.fontSize = "1.28rem";
+      arBadge.style.fontSize = "1.22rem";
+      arBadge.style.width = "108px";
+      arBadge.style.textAlign = "center";
       arBadge.style.flexShrink = "0";
       arBadge.style.color = "var(--text)";
       arBadge.style.background = "var(--ayah-bg)";
-      arBadge.style.padding = "2px 10px";
+      arBadge.style.padding = "2px 6px";
       arBadge.style.borderRadius = "8px";
       arBadge.style.border = "1px solid var(--border)";
       arBadge.textContent = r.sign;
+
       const titleText = document.createElement("span");
       titleText.textContent = r.title;
       t.appendChild(arBadge);
@@ -256,7 +259,7 @@ function playLetterSound(item) {
       modal.classList.add("hidden");
     }
   };
-   window.addRareCatBtn = function (targetRow) {
+  window.addRareCatBtn = function (targetRow) {
     const catBar = targetRow || document.querySelector("#legend > div");
     if (!catBar || document.getElementById("rareQuickBtn")) return;
     const rareQuickBtn = document.createElement("button");
