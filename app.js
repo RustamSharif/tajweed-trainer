@@ -583,157 +583,159 @@ const SURAHS = [
           { t: "نَ ﴿٢﴾", r: "waqf_ok", note: "Конец аята (Аль-Бакара, 2): остановка с сукуном на букве Нун." }
         ]
       }
-    ];
-
-    let currentSurah = 0;
-    let activeCategory = "base";
-    let activeFilter = null;
-    let mode = "learn";
-    let score = 0;
-    let total = 0;
-    let currentAudio = null;
-    let playingBtn = null;
-    let isPlayingAll = false;
-
-    const surahSelect = document.getElementById("surahSelect");
-    const playAllBtn = document.getElementById("playAllBtn");
-    const legend = document.getElementById("legend");
-    const ayahBox = document.getElementById("ayahBox");
-    const infoPanel = document.getElementById("infoPanel");
-    const btnLearn = document.getElementById("modeLearn");
-    const btnQuiz = document.getElementById("modeQuiz");
-    const themeToggle = document.getElementById("themeToggle");
-
-    SURAHS.forEach((s, i) => {
-      const opt = document.createElement("option");
-      opt.value = i;
-      opt.textContent = s.title;
-      surahSelect.appendChild(opt);
-    });
-
-    function getRuleColor(ruleKey) {
-    const isDark = document.body.classList.contains("dark");
-    return isDark ? RULES[ruleKey].darkColor : RULES[ruleKey].color;
+    ]
   }
+];
+
+let currentSurah = 0;
+let activeCategory = "base";
+let activeFilter = null;
+let mode = "learn";
+let score = 0;
+let total = 0;
+let currentAudio = null;
+let playingBtn = null;
+let isPlayingAll = false;
+
+const surahSelect = document.getElementById("surahSelect");
+const playAllBtn = document.getElementById("playAllBtn");
+const legend = document.getElementById("legend");
+const ayahBox = document.getElementById("ayahBox");
+const infoPanel = document.getElementById("infoPanel");
+const btnLearn = document.getElementById("modeLearn");
+const btnQuiz = document.getElementById("modeQuiz");
+const themeToggle = document.getElementById("themeToggle");
+
+SURAHS.forEach((s, i) => {
+  const opt = document.createElement("option");
+  opt.value = i;
+  opt.textContent = s.title;
+  surahSelect.appendChild(opt);
+});
+
+function getRuleColor(ruleKey) {
+  const isDark = document.body.classList.contains("dark");
+  return isDark ? RULES[ruleKey].darkColor : RULES[ruleKey].color;
+}
 
 function renderLegend() {
-    legend.innerHTML = "";
+  legend.innerHTML = "";
 
-    const catRow = document.createElement("div");
-    catRow.style.width = "100%";
-    catRow.style.display = "flex";
-    catRow.style.flexWrap = "wrap";
-    catRow.style.gap = "6px";
-    catRow.style.paddingBottom = "8px";
-    catRow.style.marginBottom = "4px";
-    catRow.style.borderBottom = "1px solid var(--border)";
+  const catRow = document.createElement("div");
+  catRow.style.width = "100%";
+  catRow.style.display = "flex";
+  catRow.style.flexWrap = "wrap";
+  catRow.style.gap = "6px";
+  catRow.style.paddingBottom = "8px";
+  catRow.style.marginBottom = "4px";
+  catRow.style.borderBottom = "1px solid var(--border)";
 
-    CATEGORIES.forEach(c => {
-      if (c.id === "all" && window.addRareCatBtn) {
-        window.addRareCatBtn(catRow);
-      }
-      const btn = document.createElement("button");
-      btn.textContent = c.label;
-      btn.style.padding = "4px 10px";
-      if (activeCategory === c.id) {
-        btn.classList.add("active");
-      }
-      btn.onclick = () => {
-        activeCategory = c.id;
-        activeFilter = null;
-        renderLegend();
-        renderSurah();
-      };
-      catRow.appendChild(btn);
-    });
+  CATEGORIES.forEach(c => {
+    if (c.id === "all" && window.addRareCatBtn) {
+      window.addRareCatBtn(catRow);
+    }
+    const btn = document.createElement("button");
+    btn.textContent = c.label;
+    btn.style.padding = "4px 10px";
+    if (activeCategory === c.id) {
+      btn.classList.add("active");
+    }
+    btn.onclick = () => {
+      activeCategory = c.id;
+      activeFilter = null;
+      renderLegend();
+      renderSurah();
+    };
+    catRow.appendChild(btn);
+  });
 
-    legend.appendChild(catRow);
+  legend.appendChild(catRow);
 
-    Object.entries(RULES).forEach(([key, val]) => {
-      if (activeCategory !== "all" && val.cat !== activeCategory) return;
+  Object.entries(RULES).forEach(([key, val]) => {
+    if (activeCategory !== "all" && val.cat !== activeCategory) return;
 
-      const tag = document.createElement("span");
-      tag.className = "tag" + (activeFilter === key ? " selected" : "");
-      const dot = document.createElement("span");
-      dot.className = "dot";
-      dot.style.background = getRuleColor(key);
-      tag.appendChild(dot);
-      tag.appendChild(document.createTextNode(val.name));
-      tag.onclick = () => {
-        activeFilter = activeFilter === key ? null : key;
-        renderLegend();
-        renderSurah();
-      };
-      legend.appendChild(tag);
-    });
+    const tag = document.createElement("span");
+    tag.className = "tag" + (activeFilter === key ? " selected" : "");
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.background = getRuleColor(key);
+    tag.appendChild(dot);
+    tag.appendChild(document.createTextNode(val.name));
+    tag.onclick = () => {
+      activeFilter = activeFilter === key ? null : key;
+      renderLegend();
+      renderSurah();
+    };
+    legend.appendChild(tag);
+  });
 
-  }
+}
 
 function stopAudio() {
-    if (currentAudio) {
-      currentAudio.pause();
-      currentAudio = null;
-    }
-    if (playingBtn) {
-      playingBtn.classList.remove("playing");
-      playingBtn = null;
-    }
-    document.querySelectorAll(".ayah-row").forEach(r => r.classList.remove("active-ayah"));
-    isPlayingAll = false;
-    playAllBtn.textContent = "▶️";
-    playAllBtn.classList.remove("active");
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
   }
+  if (playingBtn) {
+    playingBtn.classList.remove("playing");
+    playingBtn = null;
+  }
+  document.querySelectorAll(".ayah-row").forEach(r => r.classList.remove("active-ayah"));
+  isPlayingAll = false;
+  playAllBtn.textContent = "▶️";
+  playAllBtn.classList.remove("active");
+}
 
 function playAyahByIndex(index) {
-    const surah = SURAHS[currentSurah];
-    if (index >= surah.ayahs.length) {
-      stopAudio();
-      return;
-    }
-
-    const rows = document.querySelectorAll(".ayah-row");
-    rows.forEach(r => r.classList.remove("active-ayah"));
-    if (playingBtn) playingBtn.classList.remove("playing");
-
-    const currentRow = rows[index];
-    const btn = currentRow.querySelector(".play-btn");
-    const ayah = surah.ayahs[index];
-
-    currentRow.classList.add("active-ayah");
-    currentRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    btn.classList.add("playing");
-    playingBtn = btn;
-
-    const sNum = ayah.surahNum || surah.surahNum;
-    const url = `${AUDIO_BASE}${sNum}${ayah.num}.mp3`;
-
-    currentAudio = new Audio(url);
-
-    currentAudio.play().catch(() => {
-      stopAudio();
-      infoPanel.innerHTML = `<p class="rule-desc">Не удалось загрузить аудио. Проверьте интернет (прослушанные аяты сохраняются для работы офлайн).</p>`;
-    });
-
-    currentAudio.onended = () => {
-      if (isPlayingAll) {
-        playAyahByIndex(index + 1);
-      } else {
-        stopAudio();
-      }
-    };
+  const surah = SURAHS[currentSurah];
+  if (index >= surah.ayahs.length) {
+    stopAudio();
+    return;
   }
 
-playAllBtn.onclick = () => {
+  const rows = document.querySelectorAll(".ayah-row");
+  rows.forEach(r => r.classList.remove("active-ayah"));
+  if (playingBtn) playingBtn.classList.remove("playing");
+
+  const currentRow = rows[index];
+  const btn = currentRow.querySelector(".play-btn");
+  const ayah = surah.ayahs[index];
+
+  currentRow.classList.add("active-ayah");
+  currentRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  btn.classList.add("playing");
+  playingBtn = btn;
+
+  const sNum = ayah.surahNum || surah.surahNum;
+  const url = `${AUDIO_BASE}${sNum}${ayah.num}.mp3`;
+
+  currentAudio = new Audio(url);
+
+  currentAudio.play().catch(() => {
+    stopAudio();
+    infoPanel.innerHTML = `<p class="rule-desc">Не удалось загрузить аудио. Проверьте интернет (прослушанные аяты сохраняются для работы офлайн).</p>`;
+  });
+
+  currentAudio.onended = () => {
     if (isPlayingAll) {
-      stopAudio();
+      playAyahByIndex(index + 1);
     } else {
       stopAudio();
-      isPlayingAll = true;
-      playAllBtn.textContent = "⏹";
-      playAllBtn.classList.add("active");
-      playAyahByIndex(0);
     }
   };
+}
+
+playAllBtn.onclick = () => {
+  if (isPlayingAll) {
+    stopAudio();
+  } else {
+    stopAudio();
+    isPlayingAll = true;
+    playAllBtn.textContent = "⏹";
+    playAllBtn.classList.add("active");
+    playAyahByIndex(0);
+  }
+};
 
 function renderSurah() {
   ayahBox.innerHTML = "";
