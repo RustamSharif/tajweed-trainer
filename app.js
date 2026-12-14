@@ -475,267 +475,265 @@ const SURAHS = [
           { t: "جْ", r: "qalqalah", note: "Малая калькаля на букве Джим (ج) с сукуном." },
           { t: "رًا ﴿٧٧﴾", r: "tanwin_waqf", note: "Танвин фатха при остановке (Мадд аль-Ивад): при остановке в конце аята танвин «ـًا» превращается в долгий звук «А» на 2 огласовки: «Аджраа»!" }
         ]
+      },
+      {
+        num: "036",
+        surahNum: "006",
+        parts: [
+          { t: "إِ" },
+          { t: "نَّ", r: "ghunnah", note: "Гунна на удвоенной Нун (2 огласовки)." },
+          { t: "مَ" },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: " يَسْتَجِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "بُ " },
+          { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при связном чтении." },
+          { t: "لَّذِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "نَ يَسْمَعُ" },
+          { t: "و", r: "madd", note: "Мадд арид лиссукун при обязательной остановке (2, 4 или 6 огласовок)." },
+          { t: "نَ " },
+          { t: "ۘ", r: "waqf_lazim", note: "МАЛЫЙ МИМ (ۘ — Вакф Лязим): ОБЯЗАТЕЛЬНАЯ ОСТАНОВКА! Если не остановиться после «йасма'ун», получится неверный смысл («слышат и мёртвые»). Останавливаемся с сукуном: «йасма'уун»." },
+          { t: " وَ" },
+          { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при связном чтении." },
+          { t: "لْمَوْتَ" },
+          { t: "ىٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
+          { t: " يَ" },
+          { t: "بْ", r: "qalqalah", note: "Малая калькаля на букве Ба (ب) с сукуном." },
+          { t: "عَثُهُمُ " },
+          { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
+          { t: "للَّ", r: "tafkhim", note: "Твёрдая Лям в слове «Аллах»." },
+          { t: "هُ ثُ" },
+          { t: "مَّ", r: "ghunnah", note: "Гунна на удвоенной Мим (2 огласовки)." },
+          { t: " إِلَيْهِ يُ" },
+          { t: "رْ", r: "ra_rule", note: "Буква Ра с сукуном после даммы читается твёрдо." },
+          { t: "جَعُ" },
+          { t: "و", r: "madd", note: "Мадд арид при остановке." },
+          { t: "نَ ﴿٣٦﴾", r: "waqf_ok", note: "Конец аята (Аль-Ан'ам, 36): остановка с сукуном." }
+        ]
+      },
+      {
+        num: "041",
+        surahNum: "011",
+        parts: [
+          { t: "وَقَ" },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "لَ " },
+          { t: "ٱ", r: "wasl", note: "Хамзатуль-васль БЕЗ «Лям» (ٱرْكَبُوا): 3-я буква (كَ) с фатхой, в начале слова читается с кясрой «И»: «Иркабу»." },
+          { t: "رْ", r: "ra_rule", note: "Буква Ра с сукуном после временной кясры (Ир-кабу) читается ТВЁРДО." },
+          { t: "كَبُ" },
+          { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "ا۟", r: "silent", note: "Нечитаемый Алиф." },
+          { t: " فِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "هَ" },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: " بِسْمِ " },
+          { t: "ٱ", r: "wasl", note: "Хамзатуль-васль опускается при связном чтении." },
+          { t: "للَّهِ مَ" },
+          { t: "جْ", r: "qalqalah", note: "Малая калькаля на букве Джим (ج) с сукуном." },
+          { t: "رٜ", r: "small_marks", note: "ЧЁРНАЯ ТОЧКА / РОМБ ПОД «РА» (Ималя — إِمَالَة): единственное место в Коране (Худ, 11:41), где фатха наклоняется к кясре, а алиф — к йя. Читается как «МаджрЭха» (буква Ра звучит мягко)!" },
+          { t: "ىٰ", r: "small_marks", note: "Малый алиф в слове «Маджреха» (тянется 2 огласовки со звуком ималя)." },
+          { t: "هَ" },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: " وَمُ" },
+          { t: "رْ", r: "ra_rule", note: "Буква Ра с сукуном после даммы (مُرْسَىٰهَا) читается ТВЁРДО." },
+          { t: "سَ" },
+          { t: "ىٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
+          { t: "هَ" },
+          { t: "آ", r: "madd", note: "Мадд муттасиль (4–5 огласовок)." },
+          { t: " ۚ", r: "waqf_ok", note: "Знак «ج» (джаиз): разрешённая остановка." },
+          { t: " إِ" },
+          { t: "نَّ", r: "ghunnah", note: "Гунна на удвоенной Нун (2 огласовки)." },
+          { t: " رَ", r: "ra_rule", note: "Буква Ра с фатхой читается твёрдо." },
+          { t: "بِّ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: " لَغَفُ" },
+          { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "رٌ", r: "silent", note: "Идгам без гунны: танвин сливается со следующей буквой Ра." },
+          { t: " رَّ", r: "ra_rule", note: "Буква Ра с фатхой читается твёрдо." },
+          { t: "حِ" },
+          { t: "ي", r: "madd", note: "Мадд арид при остановке." },
+          { t: "مٌ ﴿٤١﴾", r: "tanwin_waqf", note: "Танвин дамма при остановке (Худ, 41): отбрасывается, буква Мим читается с сукуном (Рахим)." }
+        ]
+      },
+      {
+        num: "002",
+        surahNum: "002",
+        parts: [
+          { t: "ذَ" },
+          { t: "ٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
+          { t: "لِكَ " },
+          { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
+          { t: "لْكِتَ" },
+          { t: "ـٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
+          { t: "بُ لَ" },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: " رَ", r: "ra_rule", note: "Буква Ра с фатхой читается твёрдо." },
+          { t: "يْبَ " },
+          { t: "ۛ", r: "small_marks", note: "ТРИ ТОЧКИ (Вакф аль-Муанака): парный знак остановки! Можно остановиться ТОЛЬКО на одном из двух знаков с тремя точками. Если остановились здесь («ля райб»), то после «фихи» читайте дальше без паузы." },
+          { t: " فِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "هِ " },
+          { t: "ۛ", r: "small_marks", note: "ВТОРАЯ ПАРА ТРЁХ ТОЧЕК (Муанака): если не останавливались на первых трёх точках, можно остановиться здесь («ля райба фих»). Останавливаться в обоих местах запрещено!" },
+          { t: " هُدً" },
+          { t: "ى", r: "silent", note: "Идгам без гунны: танвин сливается со следующей буквой Лям." },
+          { t: " لِّلْمُتَّقِ" },
+          { t: "ي", r: "madd", note: "Мадд арид при остановке." },
+          { t: "نَ ﴿٢﴾", r: "waqf_ok", note: "Конец аята (Аль-Бакара, 2): остановка с сукуном на букве Нун." }
+        ]
       }
-    ]
-  },
-  {
-    num: "036",
-    surahNum: "006",
-    parts: [
-      { t: "إِ" },
-      { t: "نَّ", r: "ghunnah", note: "Гунна на удвоенной Нун (2 огласовки)." },
-      { t: "مَ" },
-      { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: " يَسْتَجِ" },
-      { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: "بُ " },
-      { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при связном чтении." },
-      { t: "لَّذِ" },
-      { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: "نَ يَسْمَعُ" },
-      { t: "و", r: "madd", note: "Мадд арид лиссукун при обязательной остановке (2, 4 или 6 огласовок)." },
-      { t: "نَ " },
-      { t: "ۘ", r: "waqf_lazim", note: "МАЛЫЙ МИМ (ۘ — Вакф Лязим): ОБЯЗАТЕЛЬНАЯ ОСТАНОВКА! Если не остановиться после «йасма'ун», получится неверный смысл («слышат и мёртвые»). Останавливаемся с сукуном: «йасма'уун»." },
-      { t: " وَ" },
-      { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при связном чтении." },
-      { t: "لْمَوْتَ" },
-      { t: "ىٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
-      { t: " يَ" },
-      { t: "بْ", r: "qalqalah", note: "Малая калькаля на букве Ба (ب) с сукуном." },
-      { t: "عَثُهُمُ " },
-      { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
-      { t: "للَّ", r: "tafkhim", note: "Твёрдая Лям в слове «Аллах»." },
-      { t: "هُ ثُ" },
-      { t: "مَّ", r: "ghunnah", note: "Гунна на удвоенной Мим (2 огласовки)." },
-      { t: " إِلَيْهِ يُ" },
-      { t: "رْ", r: "ra_rule", note: "Буква Ра с сукуном после даммы читается твёрдо." },
-      { t: "جَعُ" },
-      { t: "و", r: "madd", note: "Мадд арид при остановке." },
-      { t: "نَ ﴿٣٦﴾", r: "waqf_ok", note: "Конец аята (Аль-Ан'ам, 36): остановка с сукуном." }
-    ]
-  },
-  {
-    num: "041",
-    surahNum: "011",
-    parts: [
-      { t: "وَقَ" },
-      { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: "لَ " },
-      { t: "ٱ", r: "wasl", note: "Хамзатуль-васль БЕЗ «Лям» (ٱرْكَبُوا): 3-я буква (كَ) с фатхой, в начале слова читается с кясрой «И»: «Иркабу»." },
-      { t: "رْ", r: "ra_rule", note: "Буква Ра с сукуном после временной кясры (Ир-кабу) читается ТВЁРДО." },
-      { t: "كَبُ" },
-      { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: "ا۟", r: "silent", note: "Нечитаемый Алиф." },
-      { t: " فِ" },
-      { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: "هَ" },
-      { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: " بِسْمِ " },
-      { t: "ٱ", r: "wasl", note: "Хамзатуль-васль опускается при связном чтении." },
-      { t: "للَّهِ مَ" },
-      { t: "جْ", r: "qalqalah", note: "Малая калькаля на букве Джим (ج) с сукуном." },
-      { t: "رٜ", r: "small_marks", note: "ЧЁРНАЯ ТОЧКА / РОМБ ПОД «РА» (Ималя — إِمَالَة): единственное место в Коране (Худ, 11:41), где фатха наклоняется к кясре, а алиф — к йя. Читается как «МаджрЭха» (буква Ра звучит мягко)!" },
-      { t: "ىٰ", r: "small_marks", note: "Малый алиф в слове «Маджреха» (тянется 2 огласовки со звуком ималя)." },
-      { t: "هَ" },
-      { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: " وَمُ" },
-      { t: "رْ", r: "ra_rule", note: "Буква Ра с сукуном после даммы (مُرْسَىٰهَا) читается ТВЁРДО." },
-      { t: "سَ" },
-      { t: "ىٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
-      { t: "هَ" },
-      { t: "آ", r: "madd", note: "Мадд муттасиль (4–5 огласовок)." },
-      { t: " ۚ", r: "waqf_ok", note: "Знак «ج» (джаиз): разрешённая остановка." },
-      { t: " إِ" },
-      { t: "نَّ", r: "ghunnah", note: "Гунна на удвоенной Нун (2 огласовки)." },
-      { t: " رَ", r: "ra_rule", note: "Буква Ра с фатхой читается твёрдо." },
-      { t: "بِّ" },
-      { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: " لَغَفُ" },
-      { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: "رٌ", r: "silent", note: "Идгам без гунны: танвин сливается со следующей буквой Ра." },
-      { t: " رَّ", r: "ra_rule", note: "Буква Ра с фатхой читается твёрдо." },
-      { t: "حِ" },
-      { t: "ي", r: "madd", note: "Мадд арид при остановке." },
-      { t: "مٌ ﴿٤١﴾", r: "tanwin_waqf", note: "Танвин дамма при остановке (Худ, 41): отбрасывается, буква Мим читается с сукуном (Рахим)." }
-    ]
-  },
-  {
-    num: "002",
-    surahNum: "002",
-    parts: [
-      { t: "ذَ" },
-      { t: "ٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
-      { t: "لِكَ " },
-      { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
-      { t: "لْكِتَ" },
-      { t: "ـٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
-      { t: "بُ لَ" },
-      { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: " رَ", r: "ra_rule", note: "Буква Ра с фатхой читается твёрдо." },
-      { t: "يْبَ " },
-      { t: "ۛ", r: "small_marks", note: "ТРИ ТОЧКИ (Вакф аль-Муанака): парный знак остановки! Можно остановиться ТОЛЬКО на одном из двух знаков с тремя точками. Если остановились здесь («ля райб»), то после «фихи» читайте дальше без паузы." },
-      { t: " فِ" },
-      { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
-      { t: "هِ " },
-      { t: "ۛ", r: "small_marks", note: "ВТОРАЯ ПАРА ТРЁХ ТОЧЕК (Муанака): если не останавливались на первых трёх точках, можно остановиться здесь («ля райба фих»). Останавливаться в обоих местах запрещено!" },
-      { t: " هُدً" },
-      { t: "ى", r: "silent", note: "Идгам без гунны: танвин сливается со следующей буквой Лям." },
-      { t: " لِّلْمُتَّقِ" },
-      { t: "ي", r: "madd", note: "Мадд арид при остановке." },
-      { t: "نَ ﴿٢﴾", r: "waqf_ok", note: "Конец аята (Аль-Бакара, 2): остановка с сукуном на букве Нун." }
-    ]
+    ];
+
+    let currentSurah = 0;
+    let activeCategory = "base";
+    let activeFilter = null;
+    let mode = "learn";
+    let score = 0;
+    let total = 0;
+    let currentAudio = null;
+    let playingBtn = null;
+    let isPlayingAll = false;
+
+    const surahSelect = document.getElementById("surahSelect");
+    const playAllBtn = document.getElementById("playAllBtn");
+    const legend = document.getElementById("legend");
+    const ayahBox = document.getElementById("ayahBox");
+    const infoPanel = document.getElementById("infoPanel");
+    const btnLearn = document.getElementById("modeLearn");
+    const btnQuiz = document.getElementById("modeQuiz");
+    const themeToggle = document.getElementById("themeToggle");
+
+    SURAHS.forEach((s, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = s.title;
+      surahSelect.appendChild(opt);
+    });
+
+    function getRuleColor(ruleKey) {
+    const isDark = document.body.classList.contains("dark");
+    return isDark ? RULES[ruleKey].darkColor : RULES[ruleKey].color;
   }
-];
-
-let currentSurah = 0;
-let activeCategory = "base";
-let activeFilter = null;
-let mode = "learn";
-let score = 0;
-let total = 0;
-let currentAudio = null;
-let playingBtn = null;
-let isPlayingAll = false;
-
-const surahSelect = document.getElementById("surahSelect");
-const playAllBtn = document.getElementById("playAllBtn");
-const legend = document.getElementById("legend");
-const ayahBox = document.getElementById("ayahBox");
-const infoPanel = document.getElementById("infoPanel");
-const btnLearn = document.getElementById("modeLearn");
-const btnQuiz = document.getElementById("modeQuiz");
-const themeToggle = document.getElementById("themeToggle");
-
-SURAHS.forEach((s, i) => {
-  const opt = document.createElement("option");
-  opt.value = i;
-  opt.textContent = s.title;
-  surahSelect.appendChild(opt);
-});
-
-function getRuleColor(ruleKey) {
-  const isDark = document.body.classList.contains("dark");
-  return isDark ? RULES[ruleKey].darkColor : RULES[ruleKey].color;
-}
 
 function renderLegend() {
-  legend.innerHTML = "";
+    legend.innerHTML = "";
 
-  const catRow = document.createElement("div");
-  catRow.style.width = "100%";
-  catRow.style.display = "flex";
-  catRow.style.flexWrap = "wrap";
-  catRow.style.gap = "6px";
-  catRow.style.paddingBottom = "8px";
-  catRow.style.marginBottom = "4px";
-  catRow.style.borderBottom = "1px solid var(--border)";
+    const catRow = document.createElement("div");
+    catRow.style.width = "100%";
+    catRow.style.display = "flex";
+    catRow.style.flexWrap = "wrap";
+    catRow.style.gap = "6px";
+    catRow.style.paddingBottom = "8px";
+    catRow.style.marginBottom = "4px";
+    catRow.style.borderBottom = "1px solid var(--border)";
 
-  CATEGORIES.forEach(c => {
-    if (c.id === "all" && window.addRareCatBtn) {
-      window.addRareCatBtn(catRow);
-    }
-    const btn = document.createElement("button");
-    btn.textContent = c.label;
-    btn.style.padding = "4px 10px";
-    if (activeCategory === c.id) {
-      btn.classList.add("active");
-    }
-    btn.onclick = () => {
-      activeCategory = c.id;
-      activeFilter = null;
-      renderLegend();
-      renderSurah();
-    };
-    catRow.appendChild(btn);
-  });
+    CATEGORIES.forEach(c => {
+      if (c.id === "all" && window.addRareCatBtn) {
+        window.addRareCatBtn(catRow);
+      }
+      const btn = document.createElement("button");
+      btn.textContent = c.label;
+      btn.style.padding = "4px 10px";
+      if (activeCategory === c.id) {
+        btn.classList.add("active");
+      }
+      btn.onclick = () => {
+        activeCategory = c.id;
+        activeFilter = null;
+        renderLegend();
+        renderSurah();
+      };
+      catRow.appendChild(btn);
+    });
 
-  legend.appendChild(catRow);
+    legend.appendChild(catRow);
 
-  Object.entries(RULES).forEach(([key, val]) => {
-    if (activeCategory !== "all" && val.cat !== activeCategory) return;
+    Object.entries(RULES).forEach(([key, val]) => {
+      if (activeCategory !== "all" && val.cat !== activeCategory) return;
 
-    const tag = document.createElement("span");
-    tag.className = "tag" + (activeFilter === key ? " selected" : "");
-    const dot = document.createElement("span");
-    dot.className = "dot";
-    dot.style.background = getRuleColor(key);
-    tag.appendChild(dot);
-    tag.appendChild(document.createTextNode(val.name));
-    tag.onclick = () => {
-      activeFilter = activeFilter === key ? null : key;
-      renderLegend();
-      renderSurah();
-    };
-    legend.appendChild(tag);
-  });
+      const tag = document.createElement("span");
+      tag.className = "tag" + (activeFilter === key ? " selected" : "");
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.background = getRuleColor(key);
+      tag.appendChild(dot);
+      tag.appendChild(document.createTextNode(val.name));
+      tag.onclick = () => {
+        activeFilter = activeFilter === key ? null : key;
+        renderLegend();
+        renderSurah();
+      };
+      legend.appendChild(tag);
+    });
 
-}
+  }
 
 function stopAudio() {
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio = null;
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio = null;
+    }
+    if (playingBtn) {
+      playingBtn.classList.remove("playing");
+      playingBtn = null;
+    }
+    document.querySelectorAll(".ayah-row").forEach(r => r.classList.remove("active-ayah"));
+    isPlayingAll = false;
+    playAllBtn.textContent = "▶️";
+    playAllBtn.classList.remove("active");
   }
-  if (playingBtn) {
-    playingBtn.classList.remove("playing");
-    playingBtn = null;
-  }
-  document.querySelectorAll(".ayah-row").forEach(r => r.classList.remove("active-ayah"));
-  isPlayingAll = false;
-  playAllBtn.textContent = "▶️";
-  playAllBtn.classList.remove("active");
-}
 
 function playAyahByIndex(index) {
-  const surah = SURAHS[currentSurah];
-  if (index >= surah.ayahs.length) {
-    stopAudio();
-    return;
-  }
-
-  const rows = document.querySelectorAll(".ayah-row");
-  rows.forEach(r => r.classList.remove("active-ayah"));
-  if (playingBtn) playingBtn.classList.remove("playing");
-
-  const currentRow = rows[index];
-  const btn = currentRow.querySelector(".play-btn");
-  const ayah = surah.ayahs[index];
-
-  currentRow.classList.add("active-ayah");
-  currentRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  btn.classList.add("playing");
-  playingBtn = btn;
-
-  const sNum = ayah.surahNum || surah.surahNum;
-  const url = `${AUDIO_BASE}${sNum}${ayah.num}.mp3`;
-
-  currentAudio = new Audio(url);
-
-  currentAudio.play().catch(() => {
-    stopAudio();
-    infoPanel.innerHTML = `<p class="rule-desc">Не удалось загрузить аудио. Проверьте интернет (прослушанные аяты сохраняются для работы офлайн).</p>`;
-  });
-
-  currentAudio.onended = () => {
-    if (isPlayingAll) {
-      playAyahByIndex(index + 1);
-    } else {
+    const surah = SURAHS[currentSurah];
+    if (index >= surah.ayahs.length) {
       stopAudio();
+      return;
     }
-  };
-}
+
+    const rows = document.querySelectorAll(".ayah-row");
+    rows.forEach(r => r.classList.remove("active-ayah"));
+    if (playingBtn) playingBtn.classList.remove("playing");
+
+    const currentRow = rows[index];
+    const btn = currentRow.querySelector(".play-btn");
+    const ayah = surah.ayahs[index];
+
+    currentRow.classList.add("active-ayah");
+    currentRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    btn.classList.add("playing");
+    playingBtn = btn;
+
+    const sNum = ayah.surahNum || surah.surahNum;
+    const url = `${AUDIO_BASE}${sNum}${ayah.num}.mp3`;
+
+    currentAudio = new Audio(url);
+
+    currentAudio.play().catch(() => {
+      stopAudio();
+      infoPanel.innerHTML = `<p class="rule-desc">Не удалось загрузить аудио. Проверьте интернет (прослушанные аяты сохраняются для работы офлайн).</p>`;
+    });
+
+    currentAudio.onended = () => {
+      if (isPlayingAll) {
+        playAyahByIndex(index + 1);
+      } else {
+        stopAudio();
+      }
+    };
+  }
 
 playAllBtn.onclick = () => {
-  if (isPlayingAll) {
-    stopAudio();
-  } else {
-    stopAudio();
-    isPlayingAll = true;
-    playAllBtn.textContent = "⏹";
-    playAllBtn.classList.add("active");
-    playAyahByIndex(0);
-  }
-};
+    if (isPlayingAll) {
+      stopAudio();
+    } else {
+      stopAudio();
+      isPlayingAll = true;
+      playAllBtn.textContent = "⏹";
+      playAllBtn.classList.add("active");
+      playAyahByIndex(0);
+    }
+  };
 
 function renderSurah() {
   ayahBox.innerHTML = "";
