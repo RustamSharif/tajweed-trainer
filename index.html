@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,11 +13,12 @@
 
 
 </head>
+
 <body>
   <div class="container">
     <header>
       <h1>Тренажёр ат-Тилява</h1>
-           <div class="controls">
+      <div class="controls">
         <select id="surahSelect" aria-label="Выбор суры"></select>
         <button id="playAllBtn" title="Слушать всю суру">▶️</button>
         <button id="modeLearn" class="active">Обучение</button>
@@ -27,9 +29,10 @@
     </header>
 
     <div class="legend" id="legend"></div>
-      <div class="info-panel" id="infoPanel">
-        <p class="rule-desc">Нажмите на любую цветную букву, огласовку или знак остановки (вакф), чтобы увидеть правило. Нажмите 🔊 рядом с аятом, чтобы послушать Махмуда аль-Хусари.</p>
-      </div>
+    <div class="info-panel" id="infoPanel">
+      <p class="rule-desc">Нажмите на любую цветную букву, огласовку или знак остановки (вакф), чтобы увидеть правило.
+        Нажмите 🔊 рядом с аятом, чтобы послушать Махмуда аль-Хусари.</p>
+    </div>
     <div class="ayah-box" id="ayahBox"></div>
 
     <div id="installModal" class="modal hidden">
@@ -40,8 +43,11 @@
         </div>
         <p>Тренажёр будет открываться на весь экран и работать без интернета:</p>
         <ul class="install-list">
-          <li><strong>iPhone (Safari):</strong> нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх внизу экрана) → выберите <b>«На экран „Домой“»</b> → нажмите <b>«Добавить»</b>.</li>
-          <li><strong>Android (Chrome):</strong> нажмите на <b>три точки (⋮)</b> в правом верхнем углу → выберите <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b>.</li>
+          <li><strong>iPhone (Safari):</strong> нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх внизу
+            экрана) → выберите <b>«На экран „Домой“»</b> → нажмите <b>«Добавить»</b>.</li>
+          <li><strong>Android (Chrome):</strong> нажмите на <b>три точки (⋮)</b> в правом верхнем углу → выберите
+            <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b>.
+          </li>
         </ul>
       </div>
     </div>
@@ -52,10 +58,12 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').catch(() => { });
       });
     }
   </script>
-  <script src="guide.js"></script>
+  <script src="app.js?v=56"></script>
+  <script src="guide.js?v=56"></script>
 </body>
+
 </html>
