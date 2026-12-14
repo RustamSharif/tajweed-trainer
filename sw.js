@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tajweed-trainer-v54';
+const CACHE_NAME = 'tajweed-trainer-v55';
 const ASSETS = [
   './',
   './index.html',
