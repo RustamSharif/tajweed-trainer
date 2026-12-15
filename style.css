@@ -188,39 +188,66 @@ body.dark button.active {
   margin-bottom: 8px;
 }
 
+.rule-top-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
 .rule-title {
   font-size: 1.05rem;
   font-weight: 700;
+}
+
+.rule-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.rule-close-btn:hover {
+  color: var(--text);
+  background: var(--bg);
 }
 
 .rule-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 18px;
   width: 100%;
-  padding: 6px 0;
+  padding: 4px 0;
   background: var(--bg);
   border-radius: 10px;
   border: 1px solid var(--border);
 }
 
 .rule-nav button {
-  padding: 6px 22px;
-  font-size: 1.15rem;
+  background: transparent;
+  border: none;
+  padding: 4px 16px;
+  font-size: 1.45rem;
   font-weight: 700;
-  border-radius: 8px;
-  background: var(--primary-soft);
-  border: 1.5px solid var(--primary);
   color: var(--primary);
   line-height: 1;
+}
+
+.rule-nav button:hover {
+  transform: scale(1.12);
 }
 
 .rule-nav span {
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--text);
-  min-width: 72px;
+  min-width: 68px;
   text-align: center;
 }
 

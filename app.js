@@ -406,7 +406,7 @@ const SURAHS = [
     ]
   },
   {
-    title: "3. Особые правила (Кахф 77, Ан'ам 36, Худ 41, Бакара 2, 18)",
+    title: "3. Особые правила (Кахф 77, Ан'ам 36, Худ 41, Бакара 2, 26-27)",
     surahNum: "018",
     ayahs: [
       {
@@ -584,22 +584,102 @@ const SURAHS = [
         ]
       },
       {
-        num: "018",
+        num: "026",
         surahNum: "002",
         parts: [
-          { t: "صُ", r: "tafkhim", note: "Твёрдая буква Сад (ص)." },
-          { t: "مٌّۢ ", r: "ikhfa", note: "Икляб: танвин дамма перед буквой Ба (ب) превращается в скрытый звук «М» с гунной на 2 огласовки (суммум-букмун)." },
-          { t: "بُكْمٌ ", r: "izhar", note: "Изхар: танвин дамма перед горловой Айн (ع) читается чётко без гунны." },
-          { t: "عُمْىٌ ", r: "ikhfa", note: "Ихфа: танвин дамма скрывается перед буквой Фа (ف) с гунной на 2 огласовки." },
-          { t: "فَهُمْ لَ" },
+          { t: "يُ" },
+          { t: "ضِ", r: "tafkhim", note: "Твёрдая буква Дад (ض)." },
+          { t: "لُّ بِهِ" },
+          { t: "ۦ", r: "small_marks", note: "Малая буква Йа (2 огласовки)." },
+          { t: " كَثِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "رًا", r: "ghunnah", note: "Идгам с гунной: танвин фатха сливается с буквой Вау." },
+          { t: " وَيَهْدِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: " بِهِ" },
+          { t: "ۦ", r: "small_marks", note: "Малая буква Йа (2 огласовки)." },
+          { t: " كَثِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "رًا " },
+          { t: "ۚ", r: "waqf_ok", note: "Знак «ج» (джаиз): разрешённая остановка." },
+          { t: " وَمَ" },
           { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
-          { t: " يَ" },
-          { t: "رْ", r: "ra_rule", note: "Буква Ра с сукуном после фатхи читается твёрдо." },
-          { t: "جِعُ" },
-          { t: "و", r: "madd", note: "Мадд арид при остановке." },
+          { t: " يُ" },
+          { t: "ضِ", r: "tafkhim", note: "Твёрдая буква Дад." },
+          { t: "لُّ بِهِ" },
+          { t: "ۦٓ", r: "small_marks", note: "Малая буква Йа с волной (4–5 огласовок)." },
+          { t: " إِلَّ" },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: " ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
+          { t: "لْفَ" },
+          { t: "ـٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
+          { t: "سِ" },
+          { t: "قِ", r: "tafkhim", note: "Твёрдая буква Каф (ق)." },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
           { t: "نَ " },
-          { t: "ۙ", r: "waqf_la", note: "ЗНАК «ۙ» (Ля такыф — ЗАПРЕТ ПАУЗЫ, Аль-Бакара 2:18): здесь нельзя останавливаться, так как фраза продолжается в следующем аяте («...не вернутся на прямой путь. Или же они подобны...»). Если всё же перевели дыхание, нужно вернуться назад и прочитать слитно." },
-          { t: "﴿١٨﴾", r: "waqf_ok", note: "Конец аята (Аль-Бакара, 18)." }
+          { t: "ۙ", r: "waqf_la", note: "ЗНАК «ۙ» (Ля такыф — ЗАПРЕТ ПАУЗЫ, Аль-Бакара 2:26–27): фраза продолжается в 27-м аяте («...только нечестивцев, которые нарушают завет с Аллахом...»). Остановка здесь оборвёт определение слова «нечестивцы»." },
+          { t: "﴿٢٦﴾", r: "waqf_ok", note: "Конец 26-го аята (читаем слитно с 27-м)." }
+        ]
+      },
+      {
+        num: "027",
+        surahNum: "002",
+        parts: [
+          { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слитном переходе из 26-го аята («...аль-фасикына-ллязина...»)." },
+          { t: "لَّذِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "نَ يَ" },
+          { t: "ن", r: "ikhfa", note: "Ихфа: Нун с сукуном скрывается перед твёрдой Каф (ق)." },
+          { t: "قُ", r: "tafkhim", note: "Твёрдая буква Каф." },
+          { t: "ضُ", r: "tafkhim", note: "Твёрдая буква Дад." },
+          { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "نَ عَهْدَ " },
+          { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
+          { t: "للَّهِ مِ" },
+          { t: "نۢ", r: "ikhfa", note: "Икляб: Нун с сукуном перед буквой Ба (ب) переходит в скрытый звук «М» с гунной." },
+          { t: " بَعْدِ مِ" },
+          { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "ثَ" },
+          { t: "ـٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
+          { t: "قِ", r: "tafkhim", note: "Твёрдая буква Каф." },
+          { t: "هِ" },
+          { t: "ۦ", r: "small_marks", note: "Малая буква Йа (2 огласовки)." },
+          { t: " وَيَ" },
+          { t: "قْ", r: "qalqalah", note: "Малая калькаля на букве Каф (ق) с сукуном." },
+          { t: "طَ", r: "tafkhim", note: "Твёрдая буква Та (ط)." },
+          { t: "عُ" },
+          { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "نَ مَ" },
+          { t: "آ", r: "madd", note: "Мадд мунфасиль (4–5 огласовок)." },
+          { t: " أَمَ" },
+          { t: "رَ", r: "ra_rule", note: "Буква Ра с фатхой читается твёрдо." },
+          { t: " ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
+          { t: "للَّهُ بِهِ" },
+          { t: "ۦٓ", r: "small_marks", note: "Малая буква Йа с волной (4–5 огласовок)." },
+          { t: " أَ" },
+          { t: "ن", r: "ghunnah", note: "Идгам с гунной: Нун с сукуном сливается с буквой Йа." },
+          { t: " يُ" },
+          { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "صَ", r: "tafkhim", note: "Твёрдая буква Сад (ص)." },
+          { t: "لَ وَيُفْسِدُ" },
+          { t: "و", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: "نَ فِ" },
+          { t: "ي", r: "silent", note: "Долгота буквы Йа выпадает при встрече двух сукунов." },
+          { t: " ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
+          { t: "لْأَ" },
+          { t: "رْ", r: "ra_rule", note: "Буква Ра с сукуном после фатхи читается твёрдо." },
+          { t: "ضِ", r: "tafkhim", note: "Твёрдая буква Дад." },
+          { t: " ۚ", r: "waqf_ok", note: "Знак «ج» (джаиз): разрешённая остановка." },
+          { t: " أُو۟لَ" },
+          { t: "ـٰٓ", r: "madd", note: "Мадд муттасиль (4–5 огласовок)." },
+          { t: "ئِكَ هُمُ " },
+          { t: "ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
+          { t: "لْخَ" },
+          { t: "ـٰ", r: "small_marks", note: "Малый алиф (2 огласовки)." },
+          { t: "سِ" },
+          { t: "رُ", r: "ra_rule", note: "Буква Ра с даммой читается твёрдо." },
+          { t: "و", r: "madd", note: "Мадд арид при остановке." },
+          { t: "نَ ﴿٢٧﴾", r: "waqf_ok", note: "Конец 27-го аята: остановка с сукуном." }
         ]
       }
     ]
@@ -708,6 +788,25 @@ function renderLegend() {
   });
 }
 
+function closeRulePanelAndScrollTop() {
+  activeFilter = null;
+  filterMatchIndex = 0;
+  document.querySelectorAll(".tj.active-target").forEach(el => el.classList.remove("active-target"));
+  renderLegend();
+  renderSurah();
+  resetInfoPanelDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function createCloseBtn() {
+  const closeBtn = document.createElement("button");
+  closeBtn.className = "rule-close-btn";
+  closeBtn.textContent = "✕";
+  closeBtn.title = "Закрыть и вернуться к меню";
+  closeBtn.onclick = closeRulePanelAndScrollTop;
+  return closeBtn;
+}
+
 function focusFilteredRule(shouldScroll = true) {
   if (!activeFilter) return;
 
@@ -726,11 +825,17 @@ function focusFilteredRule(shouldScroll = true) {
   const headerRow = document.createElement("div");
   headerRow.className = "rule-header-row";
 
+  const topLine = document.createElement("div");
+  topLine.className = "rule-top-line";
+
   const title = document.createElement("div");
   title.className = "rule-title";
   title.style.color = color;
   title.textContent = rule.name;
-  headerRow.appendChild(title);
+
+  topLine.appendChild(title);
+  topLine.appendChild(createCloseBtn());
+  headerRow.appendChild(topLine);
 
   if (matchedItems.length > 0) {
     if (filterMatchIndex >= matchedItems.length) filterMatchIndex = 0;
@@ -743,7 +848,7 @@ function focusFilteredRule(shouldScroll = true) {
     nav.className = "rule-nav";
 
     const prevBtn = document.createElement("button");
-    prevBtn.textContent = "◀";
+    prevBtn.textContent = "←";
     prevBtn.title = "Предыдущий пример";
     prevBtn.onclick = () => {
       filterMatchIndex = (filterMatchIndex - 1 + matchedItems.length) % matchedItems.length;
@@ -754,7 +859,7 @@ function focusFilteredRule(shouldScroll = true) {
     counter.textContent = (filterMatchIndex + 1) + " из " + matchedItems.length;
 
     const nextBtn = document.createElement("button");
-    nextBtn.textContent = "▶";
+    nextBtn.textContent = "→";
     nextBtn.title = "Следующий пример";
     nextBtn.onclick = () => {
       filterMatchIndex = (filterMatchIndex + 1) % matchedItems.length;
@@ -973,11 +1078,17 @@ function handlePartClick(part) {
   infoPanel.innerHTML = "";
 
   if (mode === "learn") {
+    const topLine = document.createElement("div");
+    topLine.className = "rule-top-line";
+    topLine.style.marginBottom = "6px";
+
     const title = document.createElement("div");
     title.className = "rule-title";
     title.style.color = color;
-    title.style.marginBottom = "6px";
     title.textContent = rule.name;
+
+    topLine.appendChild(title);
+    topLine.appendChild(createCloseBtn());
 
     const p1 = document.createElement("p");
     p1.className = "rule-desc";
@@ -987,10 +1098,11 @@ function handlePartClick(part) {
     p2.className = "rule-desc";
     p2.textContent = "Правило мусхафа: " + rule.desc;
 
-    infoPanel.appendChild(title);
+    infoPanel.appendChild(topLine);
     infoPanel.appendChild(p1);
     infoPanel.appendChild(p2);
-  } else {
+  }
+  else {
     const keys = Object.keys(RULES).filter(k => k !== part.r);
     const shuffled = keys.sort(() => 0.5 - Math.random()).slice(0, 3);
     const options = [...shuffled, part.r].sort(() => 0.5 - Math.random());
