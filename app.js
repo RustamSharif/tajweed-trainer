@@ -406,7 +406,7 @@ const SURAHS = [
     ]
   },
   {
-    title: "3. Особые правила (Кахф 77, Ан'ам 36, Худ 41, Бакара 2)",
+    title: "3. Особые правила (Кахф 77, Ан'ам 36, Худ 41, Бакара 2, 18)",
     surahNum: "018",
     ayahs: [
       {
@@ -582,6 +582,25 @@ const SURAHS = [
           { t: "ي", r: "madd", note: "Мадд арид при остановке." },
           { t: "نَ ﴿٢﴾", r: "waqf_ok", note: "Конец аята (Аль-Бакара, 2): остановка с сукуном на букве Нун." }
         ]
+      },
+      {
+        num: "018",
+        surahNum: "002",
+        parts: [
+          { t: "صُ", r: "tafkhim", note: "Твёрдая буква Сад (ص)." },
+          { t: "مٌّۢ ", r: "ikhfa", note: "Икляб: танвин дамма перед буквой Ба (ب) превращается в скрытый звук «М» с гунной на 2 огласовки (суммум-букмун)." },
+          { t: "بُكْمٌ ", r: "izhar", note: "Изхар: танвин дамма перед горловой Айн (ع) читается чётко без гунны." },
+          { t: "عُمْىٌ ", r: "ikhfa", note: "Ихфа: танвин дамма скрывается перед буквой Фа (ف) с гунной на 2 огласовки." },
+          { t: "فَهُمْ لَ" },
+          { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
+          { t: " يَ" },
+          { t: "رْ", r: "ra_rule", note: "Буква Ра с сукуном после фатхи читается твёрдо." },
+          { t: "جِعُ" },
+          { t: "و", r: "madd", note: "Мадд арид при остановке." },
+          { t: "نَ " },
+          { t: "ۙ", r: "waqf_la", note: "ЗНАК «ۙ» (Ля такыф — ЗАПРЕТ ПАУЗЫ, Аль-Бакара 2:18): здесь нельзя останавливаться, так как фраза продолжается в следующем аяте («...не вернутся на прямой путь. Или же они подобны...»). Если всё же перевели дыхание, нужно вернуться назад и прочитать слитно." },
+          { t: "﴿١٨﴾", r: "waqf_ok", note: "Конец аята (Аль-Бакара, 18)." }
+        ]
       }
     ]
   }
@@ -724,7 +743,7 @@ function focusFilteredRule(shouldScroll = true) {
     nav.className = "rule-nav";
 
     const prevBtn = document.createElement("button");
-    prevBtn.textContent = "←";
+    prevBtn.textContent = "◀";
     prevBtn.title = "Предыдущий пример";
     prevBtn.onclick = () => {
       filterMatchIndex = (filterMatchIndex - 1 + matchedItems.length) % matchedItems.length;
@@ -735,7 +754,7 @@ function focusFilteredRule(shouldScroll = true) {
     counter.textContent = (filterMatchIndex + 1) + " из " + matchedItems.length;
 
     const nextBtn = document.createElement("button");
-    nextBtn.textContent = "→";
+    nextBtn.textContent = "▶";
     nextBtn.title = "Следующий пример";
     nextBtn.onclick = () => {
       filterMatchIndex = (filterMatchIndex + 1) % matchedItems.length;
