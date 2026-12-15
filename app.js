@@ -812,7 +812,6 @@ function focusFilteredRule(shouldScroll = true) {
       focusFilteredRule(true);
     };
 
-
     nav.appendChild(prevBtn);
     nav.appendChild(counter);
     nav.appendChild(nextBtn);
@@ -855,7 +854,7 @@ function focusFilteredRule(shouldScroll = true) {
     if (otherIdx !== -1) {
       const jumpBtn = document.createElement("button");
       jumpBtn.className = "jump-surah-btn";
-      jumpBtn.textContent = "Показать пример в «" + SURAHS[otherIdx].title + "» →";
+      jumpBtn.textContent = "Показать пример в «" + SURAHS[otherIdx].title + "»";
       jumpBtn.onclick = () => {
         stopAudio();
         currentSurah = otherIdx;
