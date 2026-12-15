@@ -1217,3 +1217,8 @@ function hideTooltip() {
   clearTimeout(tooltipTimer);
   tooltipEl.classList.add("hidden");
 }
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
