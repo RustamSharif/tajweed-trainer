@@ -237,7 +237,7 @@ const SURAHS = [
           { t: "صِ", r: "tafkhim", note: "Твёрдая буква Сад." },
           { t: "رَ", r: "ra_rule", note: "Твёрдая буква Ра с фатхой." },
           { t: "ا", r: "madd", note: "Мадд табии (2 огласовки)." },
-          { t: "طَ", r: "tafkhim", note: "Твёрдая буква Та." },
+          { t: "طَ", r: "tafkhim", note: "Твёрдая буква Та (ط)." },
           { t: " ٱ", r: "wasl", note: "Хамзатуль-васль с «Лям»: опускается при слиянии." },
           { t: "لَّذِ" },
           { t: "ي", r: "madd", note: "Мадд табии (2 огласовки)." },
@@ -590,6 +590,8 @@ const SURAHS = [
 let currentSurah = 0;
 let activeCategory = "base";
 let activeFilter = null;
+let filterMatchIndex = 0;
+let matchedItems = [];
 let mode = "learn";
 let score = 0;
 let total = 0;
@@ -618,6 +620,14 @@ function getRuleColor(ruleKey) {
   return isDark ? RULES[ruleKey].darkColor : RULES[ruleKey].color;
 }
 
+function resetInfoPanelDefault() {
+  if (mode === "learn") {
+    infoPanel.innerHTML = '<p class="rule-desc">Нажмите на любую цветную букву, огласовку или знак остановки (вакф), чтобы увидеть правило. Нажмите 🔊 рядом с аятом, чтобы послушать Махмуда аль-Хусари.</p>';
+  } else {
+    infoPanel.innerHTML = '<p class="rule-desc">Режим проверки: нажмите на цветную букву в тексте, чтобы угадать правило! Счёт: ' + score + ' / ' + total + '</p>';
+  }
+}
+
 function renderLegend() {
   legend.innerHTML = "";
 
@@ -643,8 +653,10 @@ function renderLegend() {
     btn.onclick = () => {
       activeCategory = c.id;
       activeFilter = null;
+      filterMatchIndex = 0;
       renderLegend();
       renderSurah();
+      resetInfoPanelDefault();
     };
     catRow.appendChild(btn);
   });
@@ -662,13 +674,146 @@ function renderLegend() {
     tag.appendChild(dot);
     tag.appendChild(document.createTextNode(val.name));
     tag.onclick = () => {
-      activeFilter = activeFilter === key ? null : key;
+      const turningOff = activeFilter === key;
+      activeFilter = turningOff ? null : key;
+      filterMatchIndex = 0;
       renderLegend();
       renderSurah();
+      if (turningOff) {
+        resetInfoPanelDefault();
+      } else {
+        focusFilteredRule(true);
+      }
     };
     legend.appendChild(tag);
   });
+}
 
+function focusFilteredRule(shouldScroll = true) {
+  if (!activeFilter) return;
+
+  if (mode === "quiz") {
+    mode = "learn";
+    btnLearn.classList.add("active");
+    btnQuiz.classList.remove("active");
+  }
+
+  document.querySelectorAll(".tj.active-target").forEach(el => el.classList.remove("active-target"));
+
+  const rule = RULES[activeFilter];
+  const color = getRuleColor(activeFilter);
+  infoPanel.innerHTML = "";
+
+  const headerRow = document.createElement("div");
+  headerRow.className = "rule-header-row";
+
+  const title = document.createElement("div");
+  title.className = "rule-title";
+  title.style.color = color;
+  title.textContent = rule.name;
+  headerRow.appendChild(title);
+
+  if (matchedItems.length > 0) {
+    if (filterMatchIndex >= matchedItems.length) filterMatchIndex = 0;
+    if (filterMatchIndex < 0) filterMatchIndex = matchedItems.length - 1;
+
+    const currentItem = matchedItems[filterMatchIndex];
+    currentItem.span.classList.add("active-target");
+
+    const nav = document.createElement("div");
+    nav.className = "rule-nav";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.textContent = "←";
+    prevBtn.title = "Предыдущий пример";
+    prevBtn.onclick = () => {
+      filterMatchIndex = (filterMatchIndex - 1 + matchedItems.length) % matchedItems.length;
+      focusFilteredRule(true);
+    };
+
+    const counter = document.createElement("span");
+    counter.textContent = (filterMatchIndex + 1) + " из " + matchedItems.length;
+
+    const nextBtn = document.createElement("button");
+    nextBtn.textContent = "→";
+    nextBtn.title = "Следующий пример";
+    nextBtn.onclick = () => {
+      filterMatchIndex = (filterMatchIndex + 1) % matchedItems.length;
+      focusFilteredRule(true);
+    };
+
+    nav.appendChild(prevBtn);
+    nav.appendChild(counter);
+    nav.appendChild(nextBtn);
+    headerRow.appendChild(nav);
+
+    infoPanel.appendChild(headerRow);
+
+    const p1 = document.createElement("p");
+    p1.className = "rule-desc";
+    p1.textContent = "Разбор фрагмента «" + currentItem.part.t.trim() + "»: " + currentItem.part.note;
+
+    const p2 = document.createElement("p");
+    p2.className = "rule-desc";
+    p2.textContent = "Правило мусхафа: " + rule.desc;
+
+    infoPanel.appendChild(p1);
+    infoPanel.appendChild(p2);
+
+    if (shouldScroll) {
+      scrollTargetWithPanel(currentItem.span);
+    }
+  } else {
+    infoPanel.appendChild(headerRow);
+
+    const pDesc = document.createElement("p");
+    pDesc.className = "rule-desc";
+    pDesc.textContent = "Правило мусхафа: " + rule.desc;
+    infoPanel.appendChild(pDesc);
+
+    const pEmpty = document.createElement("p");
+    pEmpty.className = "rule-desc";
+    pEmpty.style.color = "var(--muted)";
+    pEmpty.textContent = "В текущей суре примеров на это правило нет.";
+    infoPanel.appendChild(pEmpty);
+
+    const otherIdx = SURAHS.findIndex((s, i) =>
+      i !== currentSurah && s.ayahs.some(a => a.parts.some(p => p.r === activeFilter))
+    );
+
+    if (otherIdx !== -1) {
+      const jumpBtn = document.createElement("button");
+      jumpBtn.className = "jump-surah-btn";
+      jumpBtn.textContent = "Показать пример в «" + SURAHS[otherIdx].title + "» →";
+      jumpBtn.onclick = () => {
+        stopAudio();
+        currentSurah = otherIdx;
+        surahSelect.value = String(otherIdx);
+        filterMatchIndex = 0;
+        renderSurah();
+        focusFilteredRule(true);
+      };
+      infoPanel.appendChild(jumpBtn);
+    }
+
+    if (shouldScroll) {
+      infoPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+}
+
+function scrollTargetWithPanel(targetEl) {
+  requestAnimationFrame(() => {
+    const panelHeight = infoPanel.offsetHeight || 130;
+    const targetRect = targetEl.getBoundingClientRect();
+    const desiredTop = panelHeight + 28;
+    const targetY = window.scrollY + targetRect.top - desiredTop;
+
+    window.scrollTo({
+      top: Math.max(0, targetY),
+      behavior: "smooth"
+    });
+  });
 }
 
 function stopAudio() {
@@ -707,13 +852,13 @@ function playAyahByIndex(index) {
   playingBtn = btn;
 
   const sNum = ayah.surahNum || surah.surahNum;
-  const url = `${AUDIO_BASE}${sNum}${ayah.num}.mp3`;
+  const url = AUDIO_BASE + sNum + ayah.num + ".mp3";
 
   currentAudio = new Audio(url);
 
   currentAudio.play().catch(() => {
     stopAudio();
-    infoPanel.innerHTML = `<p class="rule-desc">Не удалось загрузить аудио. Проверьте интернет (прослушанные аяты сохраняются для работы офлайн).</p>`;
+    infoPanel.innerHTML = '<p class="rule-desc">Не удалось загрузить аудио. Проверьте интернет (прослушанные аяты сохраняются для работы офлайн).</p>';
   });
 
   currentAudio.onended = () => {
@@ -739,6 +884,7 @@ playAllBtn.onclick = () => {
 
 function renderSurah() {
   ayahBox.innerHTML = "";
+  matchedItems = [];
   const surah = SURAHS[currentSurah];
 
   surah.ayahs.forEach((ayah, idx) => {
@@ -770,12 +916,26 @@ function renderSurah() {
         span.onmousemove = (e) => moveTooltip(e);
         span.onmouseleave = () => hideTooltip();
 
-        if (activeFilter && activeFilter !== part.r) {
-          span.classList.add("dimmed");
+        if (activeFilter) {
+          if (activeFilter === part.r) {
+            span.classList.add("highlighted");
+            const matchIdx = matchedItems.length;
+            matchedItems.push({ part, span });
+            span.dataset.matchIdx = String(matchIdx);
+          } else {
+            span.classList.add("dimmed");
+          }
         }
 
         span.onclick = (e) => {
-          handlePartClick(part);
+          if (activeFilter && activeFilter === part.r && span.dataset.matchIdx !== undefined) {
+            filterMatchIndex = Number(span.dataset.matchIdx);
+            focusFilteredRule(false);
+          } else {
+            document.querySelectorAll(".tj.active-target").forEach(el => el.classList.remove("active-target"));
+            span.classList.add("active-target");
+            handlePartClick(part);
+          }
           if (window.matchMedia("(hover: none)").matches) {
             showTooltip(e, RULES[part.r].name, getRuleColor(part.r), true);
           }
@@ -797,6 +957,7 @@ function handlePartClick(part) {
     const title = document.createElement("div");
     title.className = "rule-title";
     title.style.color = color;
+    title.style.marginBottom = "6px";
     title.textContent = rule.name;
 
     const p1 = document.createElement("p");
@@ -876,27 +1037,37 @@ themeToggle.onclick = () => {
   themeToggle.textContent = isDark ? "☀️ День" : "🌙 Ночь";
   renderLegend();
   renderSurah();
+  if (activeFilter) {
+    focusFilteredRule(false);
+  }
 };
-
 
 surahSelect.onchange = (e) => {
   stopAudio();
   currentSurah = Number(e.target.value);
+  filterMatchIndex = 0;
   renderSurah();
+  if (activeFilter) {
+    focusFilteredRule(true);
+  }
 };
 
 btnLearn.onclick = () => {
   mode = "learn";
   btnLearn.classList.add("active");
   btnQuiz.classList.remove("active");
-  infoPanel.innerHTML = `<p class="rule-desc">Режим обучения: нажмите на любую цветную букву или знак остановки.</p>`;
+  if (activeFilter) {
+    focusFilteredRule(false);
+  } else {
+    resetInfoPanelDefault();
+  }
 };
 
 btnQuiz.onclick = () => {
   mode = "quiz";
   btnQuiz.classList.add("active");
   btnLearn.classList.remove("active");
-  infoPanel.innerHTML = `<p class="rule-desc">Режим проверки: нажмите на цветную букву в тексте, чтобы угадать правило! Счёт: ${score} / ${total}</p>`;
+  resetInfoPanelDefault();
 };
 
 renderLegend();
