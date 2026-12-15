@@ -794,7 +794,7 @@ function focusFilteredRule(shouldScroll = true) {
     nav.className = "rule-nav";
 
     const prevBtn = document.createElement("button");
-    prevBtn.textContent = "←";
+    prevBtn.innerHTML = '<svg width="26" height="22" viewBox="0 0 24 20" fill="currentColor"><path d="M10.5 3.2c.6-.6 1.5-.2 1.5.6v3.7h7.5c.8 0 1.5.7 1.5 1.5v2c0 .8-.7 1.5-1.5 1.5H12v3.7c0 .8-.9 1.2-1.5.6l-6.8-6.2c-.4-.4-.4-1 0-1.4l6.8-6.2z"/></svg>';
     prevBtn.title = "Предыдущий пример";
     prevBtn.onclick = () => {
       filterMatchIndex = (filterMatchIndex - 1 + matchedItems.length) % matchedItems.length;
@@ -805,12 +805,13 @@ function focusFilteredRule(shouldScroll = true) {
     counter.textContent = (filterMatchIndex + 1) + " из " + matchedItems.length;
 
     const nextBtn = document.createElement("button");
-    nextBtn.textContent = "→";
+    nextBtn.innerHTML = '<svg width="26" height="22" viewBox="0 0 24 20" fill="currentColor"><path d="M13.5 3.2c-.6-.6-1.5-.2-1.5.6v3.7H4.5C3.7 7.5 3 8.2 3 9v2c0 .8.7 1.5 1.5 1.5H12v3.7c0 .8.9 1.2 1.5.6l6.8-6.2c.4-.4.4-1 0-1.4l-6.8-6.2z"/></svg>';
     nextBtn.title = "Следующий пример";
     nextBtn.onclick = () => {
       filterMatchIndex = (filterMatchIndex + 1) % matchedItems.length;
       focusFilteredRule(true);
     };
+
 
     nav.appendChild(prevBtn);
     nav.appendChild(counter);
